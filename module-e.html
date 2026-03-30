@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module E: PAWN ระบบจำนำทอง — All-in-One Gold Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: { accent: '#C41E3A' },
+                        gray: { 50:'#fafafa', 100:'#f5f5f5', 150:'#eeeeee', 200:'#e5e5e5', 300:'#d4d4d4', 400:'#a3a3a3', 500:'#737373', 600:'#525252', 700:'#404040', 800:'#262626', 900:'#171717' }
+                    },
+                    fontFamily: { thai: ['Noto Sans Thai', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        .page-card { transition: all 0.3s ease; border: 1px solid #e5e5e5; }
+        .page-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(196, 30, 58, 0.08); border-color: #C41E3A40; }
+        .section-dot { width: 7px; height: 7px; border-radius: 50%; background: #C41E3A; display: inline-block; margin-right: 8px; flex-shrink: 0; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .red-line { width: 48px; height: 3px; background: #C41E3A; border-radius: 4px; }
+        .quick-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; background: #C41E3A; color: #fff; transition: background 0.2s; }
+        .quick-btn:hover { background: #a01830; }
+        .zone-box { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; }
+        .zone-title { color: #C41E3A; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+        .item-line { display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: #404040; line-height: 1.6; }
+        .item-line .section-dot { margin-top: 7px; }
+        .tag { display: inline-block; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 6px; padding: 1px 8px; font-size: 0.75rem; color: #525252; margin: 1px 2px; }
+    </style>
+</head>
+<body class="bg-[#f5f5f5] text-gray-800 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <!-- Top row: back + branding -->
+            <div class="flex items-center justify-between mb-4">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-[#C41E3A] transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400 tracking-wide font-medium">All-in-One Gold / PAWN</span>
+            </div>
+
+            <!-- Title -->
+            <div class="flex items-center gap-4 mb-3">
+                <div class="w-12 h-12 bg-[#C41E3A] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow">E</div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#C41E3A]">PAWN Site Map</h1>
+                    <p class="text-gray-500 text-xs mt-0.5">Module E: ระบบจำนำทอง</p>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-sm leading-relaxed max-w-3xl mb-3">
+                รับจำนำ ต่อดอก ไถ่ถอน หลุดจำนำ ครบวงจรการจำนำทองคำ
+            </p>
+
+            <!-- Warning Banner -->
+            <div class="bg-amber-50 border-2 border-amber-400 rounded-lg px-4 py-3 mb-4 flex items-start gap-3">
+                <span class="text-2xl leading-none mt-0.5">&#x26A0;&#xFE0F;</span>
+                <div>
+                    <p class="text-amber-800 font-semibold text-sm">ต้องมีใบอนุญาตโรงรับจำนำ</p>
+                    <p class="text-amber-700 text-xs mt-0.5">การประกอบกิจการรับจำนำต้องได้รับใบอนุญาตตาม พ.ร.บ. โรงรับจำนำ พ.ศ. 2505</p>
+                </div>
+            </div>
+
+            <!-- Meta bar -->
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Platform:</span>
+                    <span class="text-gray-700 font-medium ml-1">Web / LINE LIFF (ลูกค้า)</span>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Users:</span>
+                    <span class="text-[#C41E3A] font-medium ml-1">ลูกค้า</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">ผู้จัดการ</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">บัญชี</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">แอดมิน</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2">
+                <span class="text-gray-400 text-xs self-center mr-1">Quick Actions:</span>
+                <button class="quick-btn">เปิดสัญญา</button>
+                <button class="quick-btn">ต่อดอก</button>
+                <button class="quick-btn">ไถ่ถอน</button>
+                <button class="quick-btn">รายงานจำนำ</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Cards -->
+    <main class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+
+        <!-- ===== E-1: เปิดสัญญาจำนำ ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">E-1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">เปิดสัญญาจำนำ</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- ลูกค้า -->
+                <div class="zone-box">
+                    <div class="zone-title">ขั้นตอน 1 — ลูกค้า</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ค้นหาลูกค้าเดิม / สร้างใหม่</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>บัตรประชาชน (สแกน/กรอก)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- หลักประกัน -->
+                <div class="zone-box">
+                    <div class="zone-title">ขั้นตอน 2 — บันทึกหลักประกัน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ประเภท / น้ำหนัก (ทศนิยม 2) / % ทอง</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ลาย / ตำหนิ / รูปถ่ายหลายมุม</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำนวณวงเงิน -->
+                <div class="zone-box">
+                    <div class="zone-title">ขั้นตอน 3 — คำนวณวงเงิน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ราคาทอง &times; น้ำหนัก &times; % &times; อัตราจำนำ = <strong>วงเงิน</strong></span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ปรับวงเงินได้ <span class="badge bg-purple-100 text-purple-700">ระบุเหตุผล + Audit</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ดอกเบี้ย + กำหนด -->
+                <div class="zone-box">
+                    <div class="zone-title">ขั้นตอน 4 — ดอกเบี้ย + กำหนด</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>อัตราดอกเบี้ยตามกฎหมาย + เพดานสูงสุด</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>วันครบกำหนด:
+                                <span class="tag">3 เดือน</span>
+                                <span class="tag">6 เดือน</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ออกตั๋ว + จ่ายเงิน -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">ขั้นตอน 5 — ออกตั๋วจำนำ + จ่ายเงิน</div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+                    <span class="tag">ตั๋วจำนำดิจิทัล + พิมพ์ (ตามกฎหมาย)</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">Lock Stock (สถานะ: จำนำ)</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">จ่ายเงิน (สด/โอน)</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">ผูก Customer 360°</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== E-2: รายการจำนำ ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">E-2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">รายการจำนำ</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ / บัญชี</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <!-- สรุป -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">สรุปภาพรวม</div>
+                <div class="flex flex-wrap gap-3 text-sm">
+                    <div class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-center min-w-[130px]">
+                        <div class="text-lg font-bold text-gray-900">สัญญาค้าง</div>
+                        <div class="text-xs text-gray-400">จำนวนสัญญา</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-center min-w-[130px]">
+                        <div class="text-lg font-bold text-gray-900">วงเงินรวม</div>
+                        <div class="text-xs text-gray-400">บาท</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-center min-w-[130px]">
+                        <div class="text-lg font-bold text-[#C41E3A]">ดอกเบี้ยค้างรับ</div>
+                        <div class="text-xs text-gray-400">บาท</div>
+                    </div>
+                    <div class="bg-white border border-amber-300 rounded-lg px-4 py-3 text-center min-w-[130px]">
+                        <div class="text-lg font-bold text-amber-600">ใกล้ครบ &le;7 วัน</div>
+                        <div class="text-xs text-gray-400">สัญญา</div>
+                    </div>
+                    <div class="bg-white border border-red-300 rounded-lg px-4 py-3 text-center min-w-[130px]">
+                        <div class="text-lg font-bold text-red-600">เกินกำหนด</div>
+                        <div class="text-xs text-gray-400">สัญญา</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ตาราง -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">ตารางสัญญาจำนำ</div>
+                <div class="space-y-3">
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span><strong>คอลัมน์:</strong> เลขสัญญา / ลูกค้า / หลักประกัน / น้ำหนัก / วงเงิน / ดอกเบี้ย / วันเปิด / ครบกำหนด / สถานะ</span>
+                    </div>
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span><strong>สีสถานะ:</strong>
+                            <span class="badge bg-green-100 text-green-700">&#x1F7E2; ปกติ</span>
+                            <span class="badge bg-amber-100 text-amber-700">&#x1F7E1; ใกล้ครบ &le;7 วัน</span>
+                            <span class="badge bg-red-100 text-red-700">&#x1F534; เกินกำหนด</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ดำเนินการ -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <!-- ต่อดอก - expandable -->
+                <div class="zone-box">
+                    <div class="zone-title">ต่อดอก</div>
+                    <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600 mb-3">
+                        <span class="tag">คำนวณดอกเบี้ย</span>
+                        <span class="text-gray-300">&rarr;</span>
+                        <span class="tag">จ่ายดอก</span>
+                        <span class="text-gray-300">&rarr;</span>
+                        <span class="tag">ขยายวันครบกำหนด</span>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <div class="bg-blue-50 rounded p-2">
+                                <p class="font-bold text-blue-700">① คำนวณดอกเบี้ย</p>
+                                <p>ระบบคำนวณอัตโนมัติ: วงเงิน × อัตราดอกเบี้ย × จำนวนเดือน</p>
+                                <p class="mt-1"><strong>ตัวอย่าง:</strong> วงเงิน 50,000 × 1.25%/เดือน × 1 เดือน = <strong>625 บาท</strong></p>
+                                <p class="text-blue-600 mt-1">อัตราดอกเบี้ย: ตามกฎหมาย พ.ร.บ.โรงรับจำนำ สูงสุด 2%/เดือน (ระบบตั้งเพดานไว้)</p>
+                            </div>
+                            <div class="bg-green-50 rounded p-2">
+                                <p class="font-bold text-green-700">② จ่ายดอก</p>
+                                <p>หน้าร้าน: เงินสด / QR PromptPay</p>
+                                <p>ออนไลน์: ผ่าน LINE LIFF → QR → Webhook ยืนยัน → ขยายวันอัตโนมัติ</p>
+                                <p class="text-green-600 mt-1">ร้านออกใบเสร็จ + บันทึกรายได้ดอกเบี้ยเข้าระบบบัญชี</p>
+                            </div>
+                            <div class="bg-purple-50 rounded p-2">
+                                <p class="font-bold text-purple-700">③ ขยายวันครบกำหนด</p>
+                                <p>จ่ายดอกครบ → วันครบกำหนดเลื่อนออกไปอัตโนมัติ</p>
+                                <p class="mt-1"><strong>ตัวอย่าง:</strong> ครบกำหนดเดิม 15 เม.ย. → จ่ายดอก 1 เดือน → ครบกำหนดใหม่ <strong>15 พ.ค.</strong></p>
+                                <p class="text-purple-600 mt-1">LINE แจ้ง: "ต่อดอกสำเร็จ ✅ ครบกำหนดใหม่: 15 พ.ค. 2026"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ไถ่ถอน - expandable -->
+                <div class="zone-box">
+                    <div class="zone-title">ไถ่ถอน</div>
+                    <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600 mb-3">
+                        <span class="tag">เงินต้น + ดอกเบี้ย</span>
+                        <span class="text-gray-300">&rarr;</span>
+                        <span class="tag">จ่ายครบ</span>
+                        <span class="text-gray-300">&rarr;</span>
+                        <span class="tag">ปลดล็อคสต๊อก</span>
+                        <span class="text-gray-300">&rarr;</span>
+                        <span class="tag">คืนทอง</span>
+                        <span class="text-gray-300">&rarr;</span>
+                        <span class="tag">ปิดสัญญา</span>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>ลูกค้าต้องการรับทองคืน → จ่ายเงินต้น + ดอกเบี้ยค้างทั้งหมด</p>
+                            <div class="bg-orange-50 rounded p-2">
+                                <p class="font-bold text-orange-700">ตัวอย่าง:</p>
+                                <p>วงเงินจำนำ: <strong>50,000 บาท</strong></p>
+                                <p>ดอกเบี้ยค้าง 2 เดือน: <strong>1,250 บาท</strong></p>
+                                <p>รวมจ่าย: <strong>51,250 บาท</strong></p>
+                            </div>
+                            <p>จ่ายครบ → ระบบปลดล็อคทองจากสถานะ "จำนำ" → คืนทองให้ลูกค้า → ปิดสัญญา</p>
+                            <p>ชำระ: เงินสด / QR PromptPay</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- หลุดจำนำ - expandable -->
+                <div class="zone-box">
+                    <div class="zone-title">หลุดจำนำ</div>
+                    <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600 mb-3">
+                        <span class="tag">ยืนยันหลุดจำนำ</span>
+                        <span class="text-gray-300">&rarr;</span>
+                        <span class="tag">เข้าสต๊อก "พร้อมขาย"</span>
+                        <span class="text-gray-300">&rarr;</span>
+                        <span class="tag">บันทึกบัญชี</span>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>ลูกค้าไม่มาต่อดอก/ไถ่ถอน เกินวันครบกำหนด → ทองตกเป็นของร้าน</p>
+                            <div class="bg-red-50 rounded p-2">
+                                <p class="font-bold text-red-700">เมื่อหลุดจำนำ:</p>
+                                <p>• ทองเปลี่ยนสถานะจาก "จำนำ" → <strong>"พร้อมขาย"</strong> ในสต๊อก</p>
+                                <p>• ร้านนำออกขายได้เลย</p>
+                                <p>• บันทึกเข้าระบบบัญชี (ต้นทุนสินค้า = วงเงินจำนำ)</p>
+                            </div>
+                            <p class="text-gray-500">ระบบแจ้งเตือนลูกค้าก่อนหลุดจำนำ: 7 วัน / 3 วัน / 1 วัน (LINE + SMS)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== E-3: สัญญาของฉัน ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">E-3</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">สัญญาของฉัน</h2>
+                    <p class="text-gray-400 text-xs">LINE LIFF — ลูกค้า</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- รายการค้าง -->
+                <div class="zone-box">
+                    <div class="zone-title">รายการสัญญาค้าง</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>รูปหลักประกัน + รายละเอียด</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>วงเงิน / ดอกเบี้ย / วันครบกำหนด / เหลือกี่วัน</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>สี:
+                                <span class="badge bg-green-100 text-green-700">&#x1F7E2; ปกติ</span>
+                                <span class="badge bg-amber-100 text-amber-700">&#x1F7E1; ใกล้ครบ</span>
+                                <span class="badge bg-red-100 text-red-700">&#x1F534; เกินกำหนด</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ต่อดอกออนไลน์ -->
+                <div class="zone-box">
+                    <div class="zone-title">ต่อดอกออนไลน์</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แสดงยอดดอกเบี้ยที่ต้องจ่าย</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>QR PromptPay &rarr; Webhook ยืนยัน</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ขยายวันครบกำหนดอัตโนมัติ</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>LINE แจ้งสำเร็จ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- ประวัติปิดแล้ว -->
+                <div class="zone-box">
+                    <div class="zone-title">ประวัติสัญญาปิดแล้ว</div>
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span>รายการสัญญาที่ไถ่ถอนแล้ว (วันที่/วงเงิน/ดอกเบี้ย)</span>
+                    </div>
+                </div>
+
+                <!-- แจ้งเตือน -->
+                <div class="zone-box">
+                    <div class="zone-title">แจ้งเตือนอัตโนมัติ</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แจ้งเตือนก่อนครบกำหนด:
+                                <span class="tag">7 วัน</span>
+                                <span class="tag">3 วัน</span>
+                                <span class="tag">1 วัน</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ช่องทาง:
+                                <span class="tag">LINE</span>
+                                <span class="tag">SMS</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Tech Stack -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Tech Stack</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">LINE LIFF SDK</span>
+                    <span class="tag">NestJS</span>
+                    <span class="tag">PostgreSQL</span>
+                </div>
+            </div>
+
+            <!-- Function list -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">PAWN Function List</h3>
+                <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                    <span class="tag">เปิดสัญญาจำนำ</span>
+                    <span class="tag">คำนวณวงเงิน</span>
+                    <span class="tag">คำนวณดอกเบี้ย</span>
+                    <span class="tag">ตั๋วจำนำดิจิทัล</span>
+                    <span class="tag">ต่อดอก</span>
+                    <span class="tag">ไถ่ถอน</span>
+                    <span class="tag">หลุดจำนำ</span>
+                    <span class="tag">ต่อดอกออนไลน์ (LIFF)</span>
+                    <span class="tag">แจ้งเตือนครบกำหนด</span>
+                    <span class="tag">Lock/Unlock Stock</span>
+                </div>
+            </div>
+
+            <!-- Third-Party -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Third-Party Integration</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">KBank / SCB QR API</span>
+                    <span class="tag">LINE Messaging API</span>
+                    <span class="tag">SMS Gateway</span>
+                </div>
+            </div>
+
+            <!-- Back link -->
+            <div class="pt-4 border-t border-gray-200 flex items-center justify-between">
+                <a href="index.html" class="inline-flex items-center gap-2 text-[#C41E3A] hover:text-red-800 transition-colors text-sm font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400">All-in-One Gold Platform &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module K: Pay Later ซื้อก่อนจ่ายทีหลัง — All-in-One Gold Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: { accent: '#C41E3A' },
+                        gray: { 50:'#fafafa', 100:'#f5f5f5', 150:'#eeeeee', 200:'#e5e5e5', 300:'#d4d4d4', 400:'#a3a3a3', 500:'#737373', 600:'#525252', 700:'#404040', 800:'#262626', 900:'#171717' }
+                    },
+                    fontFamily: { thai: ['Noto Sans Thai', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        .page-card { transition: all 0.3s ease; border: 1px solid #e5e5e5; }
+        .page-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(196, 30, 58, 0.08); border-color: #C41E3A40; }
+        .section-dot { width: 7px; height: 7px; border-radius: 50%; background: #C41E3A; display: inline-block; margin-right: 8px; flex-shrink: 0; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .red-line { width: 48px; height: 3px; background: #C41E3A; border-radius: 4px; }
+        .quick-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; background: #C41E3A; color: #fff; transition: background 0.2s; }
+        .quick-btn:hover { background: #a01830; }
+        .zone-box { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; }
+        .zone-title { color: #C41E3A; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+        .item-line { display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: #404040; line-height: 1.6; }
+        .item-line .section-dot { margin-top: 7px; }
+        .tag { display: inline-block; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 6px; padding: 1px 8px; font-size: 0.75rem; color: #525252; margin: 1px 2px; }
+    </style>
+</head>
+<body class="bg-[#f5f5f5] text-gray-800 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <!-- Top row: back + branding -->
+            <div class="flex items-center justify-between mb-4">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-[#C41E3A] transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400 tracking-wide font-medium">All-in-One Gold / Pay Later</span>
+            </div>
+
+            <!-- Title -->
+            <div class="flex items-center gap-4 mb-3">
+                <div class="w-12 h-12 bg-[#C41E3A] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow">K</div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#C41E3A]">Pay Later Site Map</h1>
+                    <p class="text-gray-500 text-xs mt-0.5">Module K: ซื้อก่อนจ่ายทีหลัง</p>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-sm leading-relaxed max-w-3xl mb-3">
+                ลูกค้า Gold/VIP ซื้อทองวันนี้ ผ่อนจ่ายราคาบวก 40%
+            </p>
+
+            <!-- Meta bar -->
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Platform:</span>
+                    <span class="text-gray-700 font-medium ml-1">Web (Admin) / LINE LIFF (ลูกค้าดูงวด+ชำระ)</span>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Users:</span>
+                    <span class="text-[#C41E3A] font-medium ml-1">ลูกค้า VIP</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">ผู้จัดการ</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">บัญชี</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">แอดมิน</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2">
+                <span class="text-gray-400 text-xs self-center mr-1">Quick Actions:</span>
+                <button class="quick-btn">เปิดสัญญา</button>
+                <button class="quick-btn">ชำระงวด</button>
+                <button class="quick-btn">รายงานลูกหนี้</button>
+                <button class="quick-btn">Blacklist</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Cards -->
+    <main class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+
+        <!-- ===== K-1: เปิดสัญญา Pay Later ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">K-1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">เปิดสัญญา Pay Later</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- เงื่อนไข -->
+                <div class="zone-box">
+                    <div class="zone-title">เงื่อนไข</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เฉพาะลูกค้า <span class="badge bg-amber-100 text-amber-700">Gold</span> / <span class="badge bg-purple-100 text-purple-700">VIP</span></span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ราคา = ราคาปกติ &times; <strong>1.40</strong> (บวก 40%)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ล็อคราคาวันขาย</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>"ลูกค้า"</strong> — เฉพาะ Gold/VIP เท่านั้น ลูกค้าทั่วไปใช้ไม่ได้, ตรวจสอบว่าไม่อยู่ใน Blacklist, ตรวจสอบวงเงินคงเหลือ (แต่ละคนมีวงเงินจำกัด)</p>
+                            <p><strong>"เลือกสินค้า+ราคา"</strong> — ราคา Pay Later = ราคาปกติ &times; 1.40 (บวก 40%), ตัวอย่าง: ทอง 1 บาท ราคาปกติ 45,000 &rarr; Pay Later 63,000, ล็อคราคา ณ วันขาย (ราคาทองไม่เปลี่ยนแม้ขึ้น/ลง)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- กำหนดงวด -->
+                <div class="zone-box">
+                    <div class="zone-title">กำหนดงวด + อนุมัติ</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>จำนวนงวด:
+                                <span class="tag">6 งวด</span>
+                                <span class="tag">10 งวด</span>
+                                <span class="tag">12 งวด</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ตารางผ่อน (คำนวณอัตโนมัติ)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ตรวจสอบวงเงิน &rarr; ผู้จัดการอนุมัติ</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ตัดสต๊อกทันที</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>"กำหนดงวด"</strong> — เลือกจำนวนงวด 6/10/12 งวด, ระบบคำนวณยอดงวดอัตโนมัติ, แสดงตารางผ่อน (งวดที่/วันครบกำหนด/ยอด)</p>
+                            <p><strong>"อนุมัติ+ตัดสต๊อก"</strong> — ผู้จัดการตรวจสอบ &rarr; กดอนุมัติ, ตัดสต๊อกทันที (ลูกค้ารับทองเลย), ออกสัญญา Pay Later</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expandable: Why +40% -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden mb-4">
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                    <span class="text-gray-500 font-medium">ทำไมบวก 40%? (Risk Coverage)</span>
+                    <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                    <div class="bg-amber-50 rounded p-2">
+                        <p class="font-bold text-amber-700">เหตุผลที่บวก 40%:</p>
+                        <p>&#x2022; <strong>ความผันผวนราคาทอง:</strong> ราคาทองอาจขึ้น-ลงระหว่างผ่อน ร้านต้องรับความเสี่ยง</p>
+                        <p>&#x2022; <strong>ต้นทุนเงินทุน:</strong> ร้านต้องซื้อทองมาก่อน แต่ได้เงินคืนทีละงวด</p>
+                        <p>&#x2022; <strong>ความเสี่ยงผิดนัด:</strong> ลูกค้าอาจค้างชำระ</p>
+                    </div>
+                    <div class="bg-blue-50 rounded p-2">
+                        <p class="font-bold text-blue-700">ตัวอย่าง:</p>
+                        <p>สร้อยทอง 2 บาท ราคาวันนี้ 70,000 บาท</p>
+                        <p>ราคา Pay Later = 70,000 &times; 1.40 = <strong>98,000 บาท</strong></p>
+                        <p>ผ่อน 10 งวด = งวดละ <strong>9,800 บาท</strong></p>
+                    </div>
+                    <p class="text-gray-500">อัตรา 40% เป็นค่าเริ่มต้น — ร้านสามารถปรับได้ตามนโยบาย</p>
+                </div>
+            </div>
+
+            <!-- Expandable: วงเงิน Per Customer -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                    <span class="text-gray-500 font-medium">วงเงิน Per Customer — กำหนดอย่างไร?</span>
+                    <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                    <div class="bg-purple-50 rounded p-2">
+                        <p class="font-bold text-purple-700">วงเงินตามระดับสมาชิก:</p>
+                        <p>&#x2022; <span class="badge bg-amber-100 text-amber-700">Gold</span> วงเงิน 50,000 - 100,000 บาท</p>
+                        <p>&#x2022; <span class="badge bg-purple-100 text-purple-700">VIP</span> วงเงิน 100,000 - 300,000 บาท</p>
+                    </div>
+                    <div class="bg-green-50 rounded p-2">
+                        <p class="font-bold text-green-700">เงื่อนไขอนุมัติ:</p>
+                        <p>&#x2022; ประวัติการซื้อดี ไม่เคยค้างชำระ</p>
+                        <p>&#x2022; สมาชิกมาอย่างน้อย 6 เดือน</p>
+                        <p>&#x2022; ผู้จัดการอนุมัติทุกสัญญา</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== K-2: ชำระงวด ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">K-2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ชำระงวด</h2>
+                    <p class="text-gray-400 text-xs">Web / LINE LIFF — ลูกค้า / พนักงาน</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- แจ้งเตือน + ชำระ -->
+                <div class="zone-box">
+                    <div class="zone-title">แจ้งเตือน + ชำระ</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แจ้งเตือน:
+                                <span class="tag">3 วันก่อน</span>
+                                <span class="tag">1 วันก่อน</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ชำระ:
+                                <span class="tag">เงินสด</span>
+                                <span class="tag">QR PromptPay</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>"แจ้งเตือน"</strong> — LINE แจ้ง 3 วันก่อน + 1 วันก่อนวันชำระ, ถ้าค้างชำระ &rarr; ทวงถามอัตโนมัติ ทุก 3/7/14 วัน</p>
+                            <p><strong>"ชำระ"</strong> — หน้าร้าน: เงินสด/QR PromptPay, ออนไลน์: ผ่าน LINE LIFF &rarr; QR &rarr; Webhook ยืนยัน, จ่ายล่วงหน้าได้/ปิดยอดก่อนครบงวดได้</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ตัวเลือก -->
+                <div class="zone-box">
+                    <div class="zone-title">ตัวเลือกเพิ่มเติม</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>จ่ายล่วงหน้า / ปิดยอดก่อนได้</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ประวัติชำระ:
+                                <span class="badge bg-green-100 text-green-700">ตรงเวลา</span>
+                                <span class="badge bg-red-100 text-red-700">ค้าง</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>"ประวัติ"</strong> — ประวัติชำระทุกงวด (วันที่จ่าย/ยอด/ช่องทาง/สถานะ), ตรงเวลา &#x2705; / ค้างชำระ &#x274C;</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== K-3: Pay Later ของฉัน (LIFF) ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">K-3</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">Pay Later ของฉัน</h2>
+                    <p class="text-gray-400 text-xs">LINE LIFF — ลูกค้า</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- รายการสัญญา -->
+                <div class="zone-box">
+                    <div class="zone-title">รายการสัญญาค้าง</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>รายการสัญญาทั้งหมด</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ตารางงวด + สถานะ</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>"สัญญาค้าง"</strong> — รายการสัญญาที่ยังผ่อนอยู่, แต่ละรายการ: สินค้า/ยอดรวม/ชำระแล้ว/คงเหลือ/งวดถัดไป</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ชำระ -->
+                <div class="zone-box">
+                    <div class="zone-title">ชำระ + แจ้งเตือน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ปุ่มชำระงวด (QR PromptPay)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แจ้งเตือนผ่าน LINE</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>"ตารางงวด"</strong> — แสดงทุกงวด (จ่ายแล้ว &#x2705; / ยังไม่จ่าย &#x2B1C; / ค้างชำระ &#x274C;), ปุ่มชำระงวดปัจจุบัน (QR PromptPay)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== K-4: รายงานลูกหนี้ ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">K-4</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">รายงานลูกหนี้</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ / บัญชี</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- สรุป -->
+                <div class="zone-box">
+                    <div class="zone-title">สรุปภาพรวม</div>
+                    <div class="flex flex-wrap gap-3 text-sm">
+                        <div class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-center min-w-[130px]">
+                            <div class="text-lg font-bold text-gray-900">ยอดลูกหนี้รวม</div>
+                            <div class="text-xs text-gray-400">บาท</div>
+                        </div>
+                        <div class="bg-white border border-red-300 rounded-lg px-4 py-3 text-center min-w-[130px]">
+                            <div class="text-lg font-bold text-red-600">ค้างชำระ</div>
+                            <div class="text-xs text-gray-400">บาท</div>
+                        </div>
+                        <div class="bg-white border border-green-300 rounded-lg px-4 py-3 text-center min-w-[130px]">
+                            <div class="text-lg font-bold text-green-600">อัตราชำระตรงเวลา</div>
+                            <div class="text-xs text-gray-400">%</div>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>"ยอดรวม"</strong> — ยอดลูกหนี้รวมทั้งหมด/จำนวนสัญญา Active/อัตราชำระตรงเวลา (%), ยอดค้างชำระรวม</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blacklist + ความเสี่ยง -->
+                <div class="zone-box">
+                    <div class="zone-title">Blacklist + ความเสี่ยง</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>รายชื่อค้างชำระ</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>Blacklist: ค้าง X งวด &rarr; ระงับสิทธิ์</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>Dashboard ความเสี่ยง</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>"รายชื่อค้างชำระ"</strong> — เรียงจากค้างมากไปน้อย, แต่ละคน: ชื่อ/สัญญา/ค้างกี่งวด/ยอดค้าง</p>
+                            <p><strong>"Blacklist"</strong> — ค้างชำระ X งวด (ร้านตั้งได้ เช่น 3 งวด) &rarr; ระงับสิทธิ์ Pay Later อัตโนมัติ, ปลดได้เมื่อชำระครบ</p>
+                            <p><strong>"Dashboard ความเสี่ยง"</strong> — กราฟแสดงยอดลูกหนี้ย้อนหลัง, อัตราชำระตรงเวลาเปรียบเทียบรายเดือน</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expandable: Blacklist criteria -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                    <span class="text-gray-500 font-medium">Blacklist เกณฑ์อย่างไร?</span>
+                    <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                    <div class="bg-red-50 rounded p-2">
+                        <p class="font-bold text-red-700">เกณฑ์ Blacklist (ค่าเริ่มต้น):</p>
+                        <p>&#x2022; ค้างชำระ <strong>3 งวดติดต่อกัน</strong> &rarr; ระงับสิทธิ์ Pay Later</p>
+                        <p>&#x2022; ไม่สามารถเปิดสัญญา Pay Later ใหม่ได้</p>
+                        <p>&#x2022; ยังคงต้องชำระหนี้เดิมจนครบ</p>
+                    </div>
+                    <div class="bg-green-50 rounded p-2">
+                        <p class="font-bold text-green-700">ปลด Blacklist:</p>
+                        <p>&#x2022; ชำระหนี้ค้างทั้งหมดจนครบ</p>
+                        <p>&#x2022; ผ่านไป 6 เดือน + ผู้จัดการอนุมัติ</p>
+                    </div>
+                    <p class="text-gray-500">จำนวนงวดค้างก่อน Blacklist กำหนดได้ตามนโยบายร้าน</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Tech Stack -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Tech Stack</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">LINE LIFF SDK</span>
+                    <span class="tag">NestJS</span>
+                    <span class="tag">PostgreSQL</span>
+                </div>
+            </div>
+
+            <!-- Function list -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Pay Later Function List</h3>
+                <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                    <span class="tag">เปิดสัญญา Pay Later</span>
+                    <span class="tag">คำนวณราคา +40%</span>
+                    <span class="tag">ตารางผ่อน</span>
+                    <span class="tag">ตรวจสอบวงเงิน</span>
+                    <span class="tag">ชำระงวด</span>
+                    <span class="tag">แจ้งเตือนงวด</span>
+                    <span class="tag">ปิดยอดก่อน</span>
+                    <span class="tag">รายงานลูกหนี้</span>
+                    <span class="tag">Blacklist</span>
+                </div>
+            </div>
+
+            <!-- Third-Party -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Third-Party Integration</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">KBank / SCB QR API</span>
+                    <span class="tag">LINE Messaging API</span>
+                </div>
+            </div>
+
+            <!-- Back link -->
+            <div class="pt-4 border-t border-gray-200 flex items-center justify-between">
+                <a href="index.html" class="inline-flex items-center gap-2 text-[#C41E3A] hover:text-red-800 transition-colors text-sm font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400">All-in-One Gold Platform &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

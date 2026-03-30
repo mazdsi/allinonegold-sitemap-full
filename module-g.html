@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module G: DASHBOARD ผู้บริหาร — All-in-One Gold Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: { accent: '#C41E3A' },
+                        gray: { 50:'#fafafa', 100:'#f5f5f5', 150:'#eeeeee', 200:'#e5e5e5', 300:'#d4d4d4', 400:'#a3a3a3', 500:'#737373', 600:'#525252', 700:'#404040', 800:'#262626', 900:'#171717' }
+                    },
+                    fontFamily: { thai: ['Noto Sans Thai', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        .page-card { transition: all 0.3s ease; border: 1px solid #e5e5e5; }
+        .page-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(196, 30, 58, 0.08); border-color: #C41E3A40; }
+        .section-dot { width: 7px; height: 7px; border-radius: 50%; background: #C41E3A; display: inline-block; margin-right: 8px; flex-shrink: 0; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .red-line { width: 48px; height: 3px; background: #C41E3A; border-radius: 4px; }
+        .quick-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; background: #C41E3A; color: #fff; transition: background 0.2s; }
+        .quick-btn:hover { background: #a01830; }
+        .zone-box { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; }
+        .zone-title { color: #C41E3A; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+        .item-line { display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: #404040; line-height: 1.6; }
+        .item-line .section-dot { margin-top: 7px; }
+        .tag { display: inline-block; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 6px; padding: 1px 8px; font-size: 0.75rem; color: #525252; margin: 1px 2px; }
+        .section-num { width: 32px; height: 32px; background: #C41E3A; color: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+    </style>
+</head>
+<body class="bg-[#f5f5f5] text-gray-800 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <!-- Top row: back + branding -->
+            <div class="flex items-center justify-between mb-4">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-[#C41E3A] transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400 tracking-wide font-medium">All-in-One Gold / DASHBOARD</span>
+            </div>
+
+            <!-- Title -->
+            <div class="flex items-center gap-4 mb-3">
+                <div class="w-12 h-12 bg-[#C41E3A] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow">G</div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#C41E3A]">DASHBOARD Site Map</h1>
+                    <p class="text-gray-500 text-xs mt-0.5">Module G: Dashboard ผู้บริหาร</p>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-sm leading-relaxed max-w-3xl mb-4">
+                เห็นภาพรวมธุรกิจทุกมิติ สรุปยอดขาย ออมทอง จำนำ ลูกค้า หน้าแรกที่เจ้าของร้านเห็นเมื่อ Login
+            </p>
+
+            <!-- Meta bar -->
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Platform:</span>
+                    <span class="text-gray-700 font-medium ml-1">Web (Admin Panel)</span>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Users:</span>
+                    <span class="text-[#C41E3A] font-medium ml-1">แอดมิน (เจ้าของร้าน)</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">ผู้จัดการ (เฉพาะสาขา)</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2">
+                <span class="text-gray-400 text-xs self-center mr-1">Quick Actions:</span>
+                <button class="quick-btn">ยอดวันนี้</button>
+                <button class="quick-btn">ออมทอง</button>
+                <button class="quick-btn">จำนำ</button>
+                <button class="quick-btn">ลูกค้า</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Cards -->
+    <main class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+
+        <!-- ===== G-1: Dashboard หลัก ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">G-1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">Dashboard หลัก</h2>
+                    <p class="text-gray-400 text-xs">Web — หน้าแรกเมื่อ Login</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="space-y-6">
+
+                <!-- ส่วน 1: ยอดขาย -->
+                <div class="zone-box">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="section-num">1</div>
+                        <div class="zone-title mb-0">ยอดขาย</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>ยอดวันนี้</strong> เทียบเมื่อวาน (+/-% สีเขียว/แดง)</span>
+                            </div>
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>จำนวนบิล</strong> วันนี้</span>
+                            </div>
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>กราฟ 7 วัน</strong> (Bar Chart)</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>แยกช่องทาง:</strong>
+                                    <span class="tag">เงินสด</span>
+                                    <span class="tag">QR PromptPay</span>
+                                    (Pie Chart)
+                                </span>
+                            </div>
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>แยกประเภท:</strong>
+                                    <span class="tag">ขาย</span>
+                                    <span class="tag">รับซื้อ</span>
+                                    &rarr; สรุปรายได้สุทธิ
+                                </span>
+                            </div>
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>แยกสาขา</strong> (ถ้ามีหลายสาขา)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ยอดขาย - expandable detail -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                            <span class="flex items-center gap-2">
+                                <span class="section-dot flex-shrink-0"></span>
+                                <span>รายละเอียดเพิ่มเติม: ยอดขาย</span>
+                            </span>
+                            <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>ยอดขายวันนี้</strong> เทียบเมื่อวาน แสดง +/-% เพื่อดูแนวโน้มทันที</p>
+                            <ul class="space-y-1 ml-3">
+                                <li>• <strong>จำนวนบิลวันนี้</strong> &mdash; นับจำนวนธุรกรรมทั้งหมดที่เกิดขึ้นในวัน</li>
+                                <li>• <strong>กราฟ Bar Chart 7 วันล่าสุด</strong> &mdash; เห็นแนวโน้มยอดขายย้อนหลัง 1 สัปดาห์</li>
+                                <li>• <strong>แยกช่องทาง Pie Chart:</strong> เงินสด / QR PromptPay &mdash; ดูสัดส่วนช่องทางรับเงิน</li>
+                                <li>• <strong>แยกประเภท:</strong> ขายทอง / รับซื้อ = สรุปรายได้สุทธิ (ขาย - ซื้อ)</li>
+                                <li>• <strong>แยกสาขา</strong> &mdash; ถ้ามีหลายสาขา แสดงยอดแต่ละสาขาเปรียบเทียบกัน</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ส่วน 2: ออมทอง -->
+                <div class="zone-box">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="section-num">2</div>
+                        <div class="zone-title mb-0">ออมทอง</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>ยอดสะสมรวม</strong> (กรัม / บาททอง / มูลค่า)</span>
+                            </div>
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>บัญชี Active</strong> จำนวนลูกค้าที่ออมอยู่</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>ฝากวันนี้:</strong> จำนวนรายการ / เงิน / น้ำหนัก</span>
+                            </div>
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>ถอนวันนี้:</strong> จำนวนรายการ / เงิน / น้ำหนัก</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ออมทอง - expandable detail -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                            <span class="flex items-center gap-2">
+                                <span class="section-dot flex-shrink-0"></span>
+                                <span>รายละเอียดเพิ่มเติม: ออมทอง</span>
+                            </span>
+                            <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>ยอดทองสะสมรวมทุกลูกค้า</strong> &mdash; แสดงเป็น กรัม / บาททอง / มูลค่าเงินบาท</p>
+                            <ul class="space-y-1 ml-3">
+                                <li>• <strong>ฝากวันนี้:</strong> จำนวนรายการ + ยอดเงิน + น้ำหนักทอง</li>
+                                <li>• <strong>ถอนวันนี้:</strong> จำนวนรายการ + ยอดเงิน + น้ำหนักทอง</li>
+                                <li>• <strong>จำนวนบัญชีออมทอง Active</strong> &mdash; นับเฉพาะบัญชีที่ยังมียอดสะสมอยู่</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ส่วน 3: จำนำ -->
+                <div class="zone-box">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="section-num">3</div>
+                        <div class="zone-title mb-0">จำนำ</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>สัญญาค้าง</strong> / วงเงินรวม</span>
+                            </div>
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>ดอกเบี้ยรายได้</strong> เดือนนี้</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong class="text-amber-600">ใกล้ครบ &le;7 วัน:</strong> จำนวน + รายชื่อ</span>
+                            </div>
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong class="text-red-600">เกินกำหนด:</strong> จำนวน + รายชื่อ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- จำนำ - expandable detail -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                            <span class="flex items-center gap-2">
+                                <span class="section-dot flex-shrink-0"></span>
+                                <span>รายละเอียดเพิ่มเติม: จำนำ</span>
+                            </span>
+                            <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <ul class="space-y-1 ml-3">
+                                <li>• <strong>สัญญาค้างทั้งหมด / วงเงินรวม</strong> &mdash; จำนวนสัญญาที่ยังไม่ปิดและวงเงินรวมทั้งหมด</li>
+                                <li>• <strong>ดอกเบี้ยรายได้เดือนนี้</strong> &mdash; รายได้จากดอกเบี้ยจำนำสะสมในเดือนปัจจุบัน</li>
+                                <li>• <strong class="text-amber-600">ใกล้ครบกำหนด &le;7 วัน:</strong> จำนวนสัญญา + รายชื่อลูกค้า &mdash; ต้องติดตามแจ้งเตือน</li>
+                                <li>• <strong class="text-red-600">เกินกำหนดแล้ว:</strong> จำนวนสัญญา + รายชื่อลูกค้า &mdash; ต้องดำเนินการตามกฎหมาย</li>
+                            </ul>
+                            <div class="bg-amber-50 border border-amber-200 rounded p-2 mt-2">
+                                <p class="text-amber-700 font-medium">&#9888;&#65039; ต้องมีใบอนุญาตโรงรับจำนำ &mdash; การรับจำนำทองต้องดำเนินการภายใต้ พ.ร.บ. โรงรับจำนำ ต้องมีใบอนุญาตถูกต้อง</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ส่วน 4: ลูกค้า -->
+                <div class="zone-box">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="section-num">4</div>
+                        <div class="zone-title mb-0">ลูกค้า</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-3">
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong>สมาชิกทั้งหมด</strong> / ใหม่วันนี้</span>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong class="text-red-600">เสี่ยงหาย &ge;90 วัน:</strong> จำนวน + Top 5</span>
+                            </div>
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span><strong class="text-amber-600">ควร Follow:</strong> จำนวน + Top 5</span>
+                            </div>
+                            <div class="item-line">
+                                <span class="section-dot"></span>
+                                <span>กดชื่อ &rarr; Customer 360°</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ลูกค้า - expandable detail -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                            <span class="flex items-center gap-2">
+                                <span class="section-dot flex-shrink-0"></span>
+                                <span>รายละเอียดเพิ่มเติม: ลูกค้า</span>
+                            </span>
+                            <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <ul class="space-y-1 ml-3">
+                                <li>• <strong>สมาชิกทั้งหมด / สมัครใหม่วันนี้</strong> &mdash; ยอดสมาชิกสะสมและจำนวนที่เพิ่มขึ้นวันนี้</li>
+                                <li>• <strong class="text-red-600">ลูกค้าเสี่ยงหาย (ไม่มา &ge;90 วัน):</strong> จำนวน + รายชื่อ Top 5 &mdash; ลูกค้าที่ไม่มาทำธุรกรรมนานเกิน 90 วัน</li>
+                                <li>• <strong class="text-amber-600">ลูกค้าที่ควร Follow (ยอดสูง + ไม่มานาน):</strong> จำนวน + รายชื่อ Top 5 &mdash; ลูกค้า VIP ที่ยอดซื้อสูงแต่ไม่มานาน ควรติดต่อกลับ</li>
+                                <li>• <strong>กดชื่อลูกค้า</strong> &rarr; ไปหน้า Customer 360° (C-3) ดูประวัติทั้งหมดของลูกค้ารายนั้น</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ส่วน 5: รายงาน -->
+                <div class="zone-box">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="section-num">5</div>
+                        <div class="zone-title mb-0">รายงาน (ปุ่มลัด)</div>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <div class="bg-white border border-gray-200 rounded-lg px-5 py-3 text-center hover:border-[#C41E3A] hover:shadow-md transition-all cursor-pointer">
+                            <div class="text-sm font-semibold text-gray-800">ยอดขาย</div>
+                            <div class="text-xs text-gray-400 mt-0.5">&rarr; รายงานเต็ม</div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-lg px-5 py-3 text-center hover:border-[#C41E3A] hover:shadow-md transition-all cursor-pointer">
+                            <div class="text-sm font-semibold text-gray-800">VAT</div>
+                            <div class="text-xs text-gray-400 mt-0.5">&rarr; รายงานเต็ม</div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-lg px-5 py-3 text-center hover:border-[#C41E3A] hover:shadow-md transition-all cursor-pointer">
+                            <div class="text-sm font-semibold text-gray-800">Cash Flow</div>
+                            <div class="text-xs text-gray-400 mt-0.5">&rarr; รายงานเต็ม</div>
+                        </div>
+                        <div class="bg-white border border-gray-200 rounded-lg px-5 py-3 text-center hover:border-[#C41E3A] hover:shadow-md transition-all cursor-pointer">
+                            <div class="text-sm font-semibold text-gray-800">สต๊อก</div>
+                            <div class="text-xs text-gray-400 mt-0.5">&rarr; รายงานเต็ม</div>
+                        </div>
+                    </div>
+                    <!-- รายงานเพิ่มเติม - expandable detail -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                            <span class="flex items-center gap-2">
+                                <span class="section-dot flex-shrink-0"></span>
+                                <span>รายละเอียดเพิ่มเติม: รายงาน</span>
+                            </span>
+                            <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>ปุ่มลัดไปรายงานเต็ม:</strong></p>
+                            <ul class="space-y-1 ml-3">
+                                <li>• <strong>รายงานยอดขาย</strong> &rarr; B-7</li>
+                                <li>• <strong>รายงาน VAT</strong> &rarr; B-7</li>
+                                <li>• <strong>Cash Flow</strong> &rarr; B-7</li>
+                                <li>• <strong>สต๊อก</strong> &rarr; B-1</li>
+                            </ul>
+                            <div class="bg-blue-50 border border-blue-200 rounded p-2 mt-2">
+                                <p class="text-blue-700"><strong>ทำไมมี Dashboard แยก?</strong> &mdash; เจ้าของร้านเห็นภาพรวมทันทีโดยไม่ต้องเปิดรายงานเต็ม Dashboard สรุปตัวเลขสำคัญไว้หน้าเดียว ถ้าต้องการรายละเอียดค่อยกดไปรายงานฉบับเต็ม</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Tech Stack -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Tech Stack</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">NestJS</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Redis</span>
+                </div>
+            </div>
+
+            <!-- Function list -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Dashboard Function List</h3>
+                <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                    <span class="tag">สรุปยอดขาย</span>
+                    <span class="tag">กราฟ 7 วัน</span>
+                    <span class="tag">แยกช่องทาง</span>
+                    <span class="tag">แยกสาขา</span>
+                    <span class="tag">สรุปออมทอง</span>
+                    <span class="tag">สรุปจำนำ</span>
+                    <span class="tag">สรุปลูกค้า</span>
+                    <span class="tag">ลูกค้าเสี่ยงหาย</span>
+                    <span class="tag">รายงานยอดขาย</span>
+                    <span class="tag">รายงาน VAT</span>
+                    <span class="tag">Cash Flow</span>
+                    <span class="tag">รายงานสต๊อก</span>
+                </div>
+            </div>
+
+            <!-- Third-Party -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Third-Party Integration</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag text-gray-400">&mdash; ไม่มี (ใช้ข้อมูลภายในระบบ)</span>
+                </div>
+            </div>
+
+            <!-- Back link -->
+            <div class="pt-4 border-t border-gray-200 flex items-center justify-between">
+                <a href="index.html" class="inline-flex items-center gap-2 text-[#C41E3A] hover:text-red-800 transition-colors text-sm font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400">All-in-One Gold Platform &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

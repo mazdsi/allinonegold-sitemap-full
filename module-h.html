@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module H: Online & Marketplace ขายออนไลน์ — All-in-One Gold Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: { accent: '#C41E3A' },
+                        gray: { 50:'#fafafa', 100:'#f5f5f5', 150:'#eeeeee', 200:'#e5e5e5', 300:'#d4d4d4', 400:'#a3a3a3', 500:'#737373', 600:'#525252', 700:'#404040', 800:'#262626', 900:'#171717' }
+                    },
+                    fontFamily: { thai: ['Noto Sans Thai', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        .page-card { transition: all 0.3s ease; border: 1px solid #e5e5e5; }
+        .page-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(196, 30, 58, 0.08); border-color: #C41E3A40; }
+        .section-dot { width: 7px; height: 7px; border-radius: 50%; background: #C41E3A; display: inline-block; margin-right: 8px; flex-shrink: 0; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .red-line { width: 48px; height: 3px; background: #C41E3A; border-radius: 4px; }
+        .quick-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; background: #C41E3A; color: #fff; transition: background 0.2s; }
+        .quick-btn:hover { background: #a01830; }
+        .zone-box { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; }
+        .zone-title { color: #C41E3A; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+        .item-line { display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: #404040; line-height: 1.6; }
+        .item-line .section-dot { margin-top: 7px; }
+        .tag { display: inline-block; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 6px; padding: 1px 8px; font-size: 0.75rem; color: #525252; margin: 1px 2px; }
+    </style>
+</head>
+<body class="bg-[#f5f5f5] text-gray-800 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <!-- Top row: back + branding -->
+            <div class="flex items-center justify-between mb-4">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-[#C41E3A] transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400 tracking-wide font-medium">All-in-One Gold / Online &amp; Marketplace</span>
+            </div>
+
+            <!-- Title -->
+            <div class="flex items-center gap-4 mb-3">
+                <div class="w-12 h-12 bg-[#C41E3A] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow">H</div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#C41E3A]">Online &amp; Marketplace Site Map</h1>
+                    <p class="text-gray-500 text-xs mt-0.5">Module H: ขายออนไลน์</p>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-sm leading-relaxed max-w-3xl mb-3">
+                ร้านค้าออนไลน์ เว็บ/LINE/FB + เชื่อม Lazada/Shopee
+            </p>
+
+            <!-- Meta bar -->
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Platform:</span>
+                    <span class="text-gray-700 font-medium ml-1">Web (ร้านค้าออนไลน์) / LINE LIFF / Facebook Shop</span>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Users:</span>
+                    <span class="text-[#C41E3A] font-medium ml-1">ลูกค้า</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">ผู้จัดการ</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">แอดมิน</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2">
+                <span class="text-gray-400 text-xs self-center mr-1">Quick Actions:</span>
+                <button class="quick-btn">สินค้า</button>
+                <button class="quick-btn">ออเดอร์</button>
+                <button class="quick-btn">Marketplace</button>
+                <button class="quick-btn">จัดส่ง</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Cards -->
+    <main class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+
+        <!-- ===== H-1: ร้านค้าออนไลน์ ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">H-1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ร้านค้าออนไลน์</h2>
+                    <p class="text-gray-400 text-xs">Web / LINE LIFF — ลูกค้า</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- หน้าแรก -->
+                <div class="zone-box">
+                    <div class="zone-title">หน้าแรก</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แบนเนอร์โปรโมชั่น / สินค้าแนะนำ</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ราคาทองวันนี้ (Real-time)</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; แบนเนอร์โปรโมชั่น (แอดมินเปลี่ยนได้)</p>
+                            <p>&#x2022; สินค้าแนะนำ (ขายดี / ใหม่)</p>
+                            <p>&#x2022; ราคาทองวันนี้ Real-time</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- หมวดหมู่ -->
+                <div class="zone-box">
+                    <div class="zone-title">หมวดหมู่สินค้า</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>
+                                <span class="tag">ทองแท่ง</span>
+                                <span class="tag">สร้อย</span>
+                                <span class="tag">แหวน</span>
+                                <span class="tag">กำไล</span>
+                                <span class="tag">จี้</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; ทองแท่ง / สร้อยคอ / แหวน / กำไล / จี้ / ต่างหู</p>
+                            <p>&#x2022; กรองตาม น้ำหนัก / ราคา / ลาย</p>
+                            <p>&#x2022; รายการสินค้า แสดงรูป + ชื่อ + น้ำหนัก + ราคา (อัปเดต Real-time ตามรอบ)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- รายการสินค้า -->
+                <div class="zone-box">
+                    <div class="zone-title">รายการสินค้า</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>รูป / ชื่อ / น้ำหนัก / ราคา Real-time</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>กรอง:
+                                <span class="tag">ประเภท</span>
+                                <span class="tag">น้ำหนัก</span>
+                                <span class="tag">ราคา</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; กรองตาม น้ำหนัก / ราคา / ลาย</p>
+                            <p>&#x2022; รายการสินค้า แสดงรูป + ชื่อ + น้ำหนัก + ราคา (อัปเดต Real-time ตามรอบ)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- รายละเอียดสินค้า -->
+                <div class="zone-box">
+                    <div class="zone-title">หน้ารายละเอียดสินค้า</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>รูปหลายมุม (Gallery)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>รายละเอียด / ราคา Real-time</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; รูปหลายมุม (สไลด์)</p>
+                            <p>&#x2022; รายละเอียด (ลาย / น้ำหนัก / % ทอง)</p>
+                            <p>&#x2022; ราคาปัจจุบัน</p>
+                            <p>&#x2022; ปุ่มเพิ่มตะกร้า</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== H-2: ตะกร้า + ชำระเงิน ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">H-2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ตะกร้า + ชำระเงิน</h2>
+                    <p class="text-gray-400 text-xs">Web / LINE LIFF — ลูกค้า</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- ตะกร้า -->
+                <div class="zone-box">
+                    <div class="zone-title">ตะกร้าสินค้า</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>Lock Stock 15 นาที <span class="badge bg-amber-100 text-amber-700">สำคัญ</span></span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เลือกรับ:
+                                <span class="tag">หน้าร้าน (ฟรี)</span>
+                                <span class="tag">จัดส่ง Kerry/Flash</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ที่อยู่จัดส่ง</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; Lock Stock 15 นาที (สินค้าถูกล็อคไม่ให้คนอื่นซื้อ)</p>
+                            <p>&#x2022; ถ้าหมดเวลา &rarr; สินค้ากลับเป็นพร้อมขาย</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ส่วนลด + ชำระ -->
+                <div class="zone-box">
+                    <div class="zone-title">ส่วนลด + ชำระเงิน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ใช้คูปอง / แต้มสะสม</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ชำระ:
+                                <span class="tag">เงินสด</span>
+                                <span class="tag">QR PromptPay</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; เลือกรับหน้าร้าน (ฟรี) / จัดส่ง Kerry / Flash / ไปรษณีย์</p>
+                            <p>&#x2022; กรอกที่อยู่ คิดค่าจัดส่งอัตโนมัติ</p>
+                            <p>&#x2022; เงินสด (รับหน้าร้าน) / QR PromptPay เท่านั้น</p>
+                            <p>&#x2022; ใช้คูปอง / แต้มลดกำเหน็จได้</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expandable: Lock Stock -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                    <span class="text-gray-500 font-medium">Lock Stock 15 นาที — รายละเอียดเพิ่มเติม</span>
+                    <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                    <div class="bg-amber-50 rounded p-2">
+                        <p class="font-bold text-amber-700">Lock Stock คืออะไร?</p>
+                        <p>เมื่อลูกค้าเพิ่มสินค้าลงตะกร้า ระบบจะ "ล็อค" สต๊อกสินค้าชิ้นนั้นไว้ 15 นาที เพื่อป้องกันไม่ให้คนอื่นซื้อไปก่อน</p>
+                    </div>
+                    <div class="bg-red-50 rounded p-2">
+                        <p class="font-bold text-red-700">เมื่อหมดเวลา 15 นาที:</p>
+                        <p>&#x2022; สินค้าถูกปลดล็อค กลับไปเป็นสต๊อกปกติ</p>
+                        <p>&#x2022; ลูกค้าอื่นสามารถซื้อได้</p>
+                        <p>&#x2022; แจ้งเตือนลูกค้า "สินค้าในตะกร้าหมดเวลา กรุณาเพิ่มใหม่"</p>
+                    </div>
+                    <div class="bg-blue-50 rounded p-2">
+                        <p class="font-bold text-blue-700">ทำไมต้อง 15 นาที?</p>
+                        <p>ราคาทองเปลี่ยนตลอดเวลา — ล็อคราคา + สต๊อกไว้ชั่วคราวเพื่อความเป็นธรรมทั้งลูกค้าและร้าน</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== H-3: ติดตามออเดอร์ ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">H-3</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ติดตามออเดอร์</h2>
+                    <p class="text-gray-400 text-xs">Web / LINE LIFF — ลูกค้า</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- รายการออเดอร์ -->
+                <div class="zone-box">
+                    <div class="zone-title">รายการออเดอร์</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>สถานะ:
+                                <span class="badge bg-amber-100 text-amber-700">รอชำระ</span>
+                                <span class="badge bg-blue-100 text-blue-700">รอจัดส่ง</span>
+                                <span class="badge bg-purple-100 text-purple-700">จัดส่งแล้ว</span>
+                                <span class="badge bg-green-100 text-green-700">รับแล้ว</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; สถานะ: รอชำระ / รอจัดส่ง / จัดส่งแล้ว / รับแล้ว</p>
+                            <p>&#x2022; เลขพัสดุ + ลิงก์ติดตาม</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ติดตาม -->
+                <div class="zone-box">
+                    <div class="zone-title">ติดตามพัสดุ</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เลขพัสดุ + ลิงก์ติดตาม (Kerry/Flash)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แจ้งเตือน LINE เมื่อสถานะเปลี่ยน</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; LINE แจ้งทุกขั้นตอน: ออเดอร์สำเร็จ / จัดส่งแล้ว / เลขพัสดุ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== H-4: จัดการออเดอร์ (Admin) ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">H-4</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">จัดการออเดอร์ (Admin)</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ / แอดมิน</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- ออเดอร์ทั้งหมด -->
+                <div class="zone-box">
+                    <div class="zone-title">ออเดอร์ทั้งหมด</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>กรอง:
+                                <span class="tag">ช่องทาง</span>
+                                <span class="tag">สถานะ</span>
+                                <span class="tag">วันที่</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แยกช่องทาง:
+                                <span class="tag">เว็บ</span>
+                                <span class="tag">LINE</span>
+                                <span class="tag">FB</span>
+                                <span class="tag">Lazada</span>
+                                <span class="tag">Shopee</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; กรองตาม ช่องทาง (เว็บ / LINE / FB / Lazada / Shopee) / สถานะ / วันที่</p>
+                            <p>&#x2022; อัปเดตสถานะ + กรอกเลขพัสดุ</p>
+                            <p>&#x2022; พิมพ์ใบจัดส่ง</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ดำเนินการ -->
+                <div class="zone-box">
+                    <div class="zone-title">ดำเนินการ</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>อัปเดตสถานะ + เลขพัสดุ</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>พิมพ์ใบจัดส่ง</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; อัปเดตสถานะ + กรอกเลขพัสดุ</p>
+                            <p>&#x2022; พิมพ์ใบจัดส่ง</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== H-5: Marketplace Integration ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">H-5</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">Marketplace Integration</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ / แอดมิน</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- สถานะเชื่อมต่อ -->
+                <div class="zone-box">
+                    <div class="zone-title">สถานะเชื่อมต่อ</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>สถานะเชื่อมต่อ Lazada / Shopee</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ดึงออเดอร์อัตโนมัติ (API / OMS)</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; แสดง Lazada &#x2705; / Shopee &#x2705; / ยังไม่เชื่อม</p>
+                            <p>&#x2022; ดึงออเดอร์อัตโนมัติ (API หรือ OMS ตัวกลาง)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- สต๊อก + ราคา -->
+                <div class="zone-box">
+                    <div class="zone-title">สต๊อก + ราคา</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ตัดสต๊อกกลาง Real-time + กันขายเกิน</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ตั้งราคาเฉพาะ Marketplace</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>รายงานยอดขายแยกช่องทาง</span>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 rounded-lg overflow-hidden mt-3">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                            <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                            <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p>&#x2022; ตัดสต๊อกกลาง Real-time ทุกช่องทาง</p>
+                            <p>&#x2022; กันขายเกิน (Oversell Protection)</p>
+                            <p>&#x2022; ตั้งราคาเฉพาะ Marketplace ได้ (อาจแพงกว่าหน้าร้านเพราะค่าคอม)</p>
+                            <p>&#x2022; รายงานยอดขายแยก Marketplace</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expandable: Marketplace Integration -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                    <span class="text-gray-500 font-medium">Marketplace Integration — API vs OMS รายละเอียด</span>
+                    <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                    <div class="bg-blue-50 rounded p-2">
+                        <p class="font-bold text-blue-700">Option 1: Direct API (Lazada/Shopee Open Platform)</p>
+                        <p>&#x2022; เชื่อมต่อตรงกับ Lazada/Shopee API</p>
+                        <p>&#x2022; ดึงออเดอร์ / อัปเดตสต๊อก / อัปเดตราคาอัตโนมัติ</p>
+                        <p class="text-blue-600 mt-1">ข้อจำกัด: ต้องสมัคร Developer Account, API มีการเปลี่ยนแปลงบ่อย, Rate Limit</p>
+                    </div>
+                    <div class="bg-green-50 rounded p-2">
+                        <p class="font-bold text-green-700">Option 2: ผ่าน OMS (Order Management System)</p>
+                        <p>&#x2022; ใช้ระบบ OMS ตัวกลาง เช่น LianLian, Ginee, Unicommerce</p>
+                        <p>&#x2022; เชื่อมต่อหลาย Marketplace ผ่าน API เดียว</p>
+                        <p class="text-green-600 mt-1">ข้อดี: ลดความซับซ้อน, มีระบบจัดการออเดอร์กลาง, มี Support</p>
+                        <p class="text-amber-600 mt-1">ข้อเสีย: มีค่าใช้จ่ายรายเดือน, พึ่งพาบริการภายนอก</p>
+                    </div>
+                    <div class="bg-purple-50 rounded p-2">
+                        <p class="font-bold text-purple-700">แนะนำ:</p>
+                        <p>Phase 1 ใช้ OMS เพื่อเริ่มต้นเร็ว &rarr; Phase 2 พัฒนา Direct API เองเมื่อยอดสูงขึ้น</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Tech Stack -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Tech Stack</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">LINE LIFF SDK</span>
+                    <span class="tag">NestJS</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">S3</span>
+                </div>
+            </div>
+
+            <!-- Function list -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Online &amp; Marketplace Function List</h3>
+                <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                    <span class="tag">ร้านค้าออนไลน์</span>
+                    <span class="tag">หมวดหมู่สินค้า</span>
+                    <span class="tag">ราคา Real-time</span>
+                    <span class="tag">ตะกร้า (Lock Stock)</span>
+                    <span class="tag">ชำระเงิน</span>
+                    <span class="tag">ติดตามออเดอร์</span>
+                    <span class="tag">จัดการออเดอร์</span>
+                    <span class="tag">Marketplace Sync</span>
+                    <span class="tag">ตัดสต๊อกกลาง</span>
+                    <span class="tag">รายงานยอดขาย</span>
+                </div>
+            </div>
+
+            <!-- Third-Party -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Third-Party Integration</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">KBank / SCB QR API</span>
+                    <span class="tag">Lazada / Shopee API (or OMS)</span>
+                    <span class="tag">Kerry / Flash API</span>
+                </div>
+            </div>
+
+            <!-- Back link -->
+            <div class="pt-4 border-t border-gray-200 flex items-center justify-between">
+                <a href="index.html" class="inline-flex items-center gap-2 text-[#C41E3A] hover:text-red-800 transition-colors text-sm font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400">All-in-One Gold Platform &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module J: HR & Staff ระบบ HR & พนักงาน — All-in-One Gold Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: { accent: '#C41E3A' },
+                        gray: { 50:'#fafafa', 100:'#f5f5f5', 150:'#eeeeee', 200:'#e5e5e5', 300:'#d4d4d4', 400:'#a3a3a3', 500:'#737373', 600:'#525252', 700:'#404040', 800:'#262626', 900:'#171717' }
+                    },
+                    fontFamily: { thai: ['Noto Sans Thai', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        .page-card { transition: all 0.3s ease; border: 1px solid #e5e5e5; }
+        .page-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(196, 30, 58, 0.08); border-color: #C41E3A40; }
+        .section-dot { width: 7px; height: 7px; border-radius: 50%; background: #C41E3A; display: inline-block; margin-right: 8px; flex-shrink: 0; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .red-line { width: 48px; height: 3px; background: #C41E3A; border-radius: 4px; }
+        .quick-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; background: #C41E3A; color: #fff; transition: background 0.2s; }
+        .quick-btn:hover { background: #a01830; }
+        .zone-box { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; }
+        .zone-title { color: #C41E3A; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+        .item-line { display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: #404040; line-height: 1.6; }
+        .item-line .section-dot { margin-top: 7px; }
+        .tag { display: inline-block; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 6px; padding: 1px 8px; font-size: 0.75rem; color: #525252; margin: 1px 2px; }
+        .expand-btn { display: flex; align-items: center; gap: 6px; margin-top: 14px; padding: 6px 14px; border-radius: 8px; background: #f5f5f5; border: 1px solid #e5e5e5; cursor: pointer; font-size: 0.78rem; color: #525252; font-weight: 500; transition: all 0.2s; width: 100%; }
+        .expand-btn:hover { background: #eeeeee; color: #C41E3A; border-color: #C41E3A40; }
+        .expand-btn .arrow { transition: transform 0.25s ease; flex-shrink: 0; }
+        .expand-btn .arrow.rotate-90 { transform: rotate(90deg); }
+        .expand-detail { margin-top: 12px; border-radius: 8px; padding: 14px; font-size: 0.8rem; line-height: 1.7; color: #404040; }
+        .expand-detail p { margin: 2px 0; }
+    </style>
+</head>
+<body class="bg-[#f5f5f5] text-gray-800 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <!-- Top row: back + branding -->
+            <div class="flex items-center justify-between mb-4">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-[#C41E3A] transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400 tracking-wide font-medium">All-in-One Gold / HR &amp; Staff</span>
+            </div>
+
+            <!-- Title -->
+            <div class="flex items-center gap-4 mb-3">
+                <div class="w-12 h-12 bg-[#C41E3A] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow">J</div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#C41E3A]">HR &amp; Staff Site Map</h1>
+                    <p class="text-gray-500 text-xs mt-0.5">Module J: ระบบ HR &amp; พนักงาน</p>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-sm leading-relaxed max-w-3xl mb-3">
+                จัดการพนักงาน กะงาน ลงเวลา คอมมิชชั่น เงินเดือน ประเมิน
+            </p>
+
+            <!-- Meta bar -->
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Platform:</span>
+                    <span class="text-gray-700 font-medium ml-1">Web (Admin Panel) / Mobile App (พนักงาน)</span>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Users:</span>
+                    <span class="text-[#C41E3A] font-medium ml-1">HR Manager</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">ผู้จัดการ</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">แอดมิน</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2">
+                <span class="text-gray-400 text-xs self-center mr-1">Quick Actions:</span>
+                <button class="quick-btn">จัดกะ</button>
+                <button class="quick-btn">ดูเวลา</button>
+                <button class="quick-btn">คำนวณเงินเดือน</button>
+                <button class="quick-btn">ประเมิน</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Cards -->
+    <main class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+
+        <!-- ===== J-1: ข้อมูลพนักงาน ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">J-1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ข้อมูลพนักงาน</h2>
+                    <p class="text-gray-400 text-xs">Web — HR Manager / แอดมิน</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- รายชื่อ -->
+                <div class="zone-box">
+                    <div class="zone-title">รายชื่อพนักงาน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>กรอง:
+                                <span class="tag">สาขา</span>
+                                <span class="tag">ตำแหน่ง</span>
+                                <span class="tag">สถานะ</span>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-blue-50">
+                        <p class="font-bold text-blue-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; กรองได้ตามสาขา / ตำแหน่ง / สถานะ (Active / ลาออก / ระงับ)</p>
+                        <p>&#x2022; ค้นหาตามชื่อ / เบอร์โทร</p>
+                        <p>&#x2022; Export Excel ได้</p>
+                    </div>
+                </div>
+
+                <!-- โปรไฟล์ -->
+                <div class="zone-box">
+                    <div class="zone-title">โปรไฟล์พนักงาน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>โปรไฟล์ / ตำแหน่ง / สาขา / วันเริ่มงาน</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เพิ่ม / แก้ไข / ระงับ</span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-green-50">
+                        <p class="font-bold text-green-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; ข้อมูลที่บันทึก: ชื่อ / เบอร์โทร / ที่อยู่ / เลขบัตรประชาชน / เลขบัญชีธนาคาร / วันเริ่มงาน / ตำแหน่ง / สาขา / Role ในระบบ</p>
+                        <p>&#x2022; เพิ่มพนักงานใหม่ได้ทันที</p>
+                        <p>&#x2022; ระงับ = ปิดสิทธิ์เข้าระบบแต่เก็บข้อมูลไว้</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== J-2: ตารางกะ ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">J-2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ตารางกะ</h2>
+                    <p class="text-gray-400 text-xs">Web — HR Manager / ผู้จัดการ</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- มุมมอง -->
+                <div class="zone-box">
+                    <div class="zone-title">มุมมอง + จัดกะ</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>มุมมอง:
+                                <span class="tag">รายสัปดาห์</span>
+                                <span class="tag">รายเดือน</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ลาก-วางจัดกะ (Drag &amp; Drop)</span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-purple-50">
+                        <p class="font-bold text-purple-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; มุมมองปฏิทิน รายสัปดาห์แสดง 7 วัน รายเดือนแสดง 30 วัน</p>
+                        <p>&#x2022; ลาก-วาง: ลากชื่อพนักงานไปวางในช่องกะ</p>
+                        <p>&#x2022; ตั้งกะซ้ำได้ (เช่น ทุกจันทร์-ศุกร์)</p>
+                        <p>&#x2022; สีแสดงประเภทกะ (เช้า / บ่าย / ดึก)</p>
+                    </div>
+                </div>
+
+                <!-- แยกสาขา -->
+                <div class="zone-box">
+                    <div class="zone-title">สาขา + แจ้งเตือน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แยกสาขา</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แจ้งเตือนพนักงาน (LINE / App)</span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-orange-50">
+                        <p class="font-bold text-orange-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; แต่ละสาขาจัดกะแยกกัน</p>
+                        <p>&#x2022; เมื่อจัดกะเสร็จ &rarr; ส่งแจ้งเตือนพนักงานทาง LINE ว่ามีกะใหม่</p>
+                        <p>&#x2022; พนักงานเห็นกะของตัวเองใน App</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== J-3: ลงเวลา ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">J-3</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ลงเวลา (พนักงาน)</h2>
+                    <p class="text-gray-400 text-xs">Mobile App — พนักงาน</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <!-- เข้า-ออกงาน -->
+                <div class="zone-box">
+                    <div class="zone-title">เข้า-ออกงาน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>สแกน QR / GPS</span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-blue-50">
+                        <p class="font-bold text-blue-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; สแกน QR Code ที่ร้าน (ป้องกันลงเวลาที่อื่น) หรือ GPS (ตรวจสอบตำแหน่ง)</p>
+                        <p>&#x2022; บันทึกเวลาเข้า-ออกอัตโนมัติ</p>
+                        <p>&#x2022; ถ้ามาสาย &rarr; ระบบบันทึกเป็น &quot;สาย&quot; อัตโนมัติ</p>
+                        <p>&#x2022; ผู้จัดการเห็นรายงานเวลาทุกคน</p>
+                    </div>
+                </div>
+
+                <!-- กะวันนี้ -->
+                <div class="zone-box">
+                    <div class="zone-title">กะงาน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>กะวันนี้ + สัปดาห์นี้</span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-green-50">
+                        <p class="font-bold text-green-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; แสดงกะวันนี้ (เวลาเข้า-ออก / สาขา)</p>
+                        <p>&#x2022; แสดงกะสัปดาห์นี้ (มองล่วงหน้าได้)</p>
+                        <p>&#x2022; ถ้ากะเปลี่ยน &rarr; แจ้งเตือน LINE ทันที</p>
+                    </div>
+                </div>
+
+                <!-- ขอลา -->
+                <div class="zone-box">
+                    <div class="zone-title">ขอลา</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ขอลา &rarr; ผู้จัดการอนุมัติ</span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-amber-50">
+                        <p class="font-bold text-amber-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; พนักงานกดขอลาใน App &rarr; เลือกประเภท (ลาป่วย / ลากิจ / ลาพักร้อน) &rarr; ระบุวันที่ &rarr; ส่งผู้จัดการ</p>
+                        <p>&#x2022; ผู้จัดการกดอนุมัติ / ปฏิเสธ &rarr; แจ้งเตือนพนักงาน</p>
+                        <p>&#x2022; บันทึกวันลาสะสมอัตโนมัติ (เหลือกี่วัน)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== J-4: คอมมิชชั่น ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">J-4</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">คอมมิชชั่น</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ / บัญชี</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- ยอดขาย -->
+                <div class="zone-box">
+                    <div class="zone-title">ยอดขายแต่ละพนักงาน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แยก:
+                                <span class="tag">สินค้า</span>
+                                <span class="tag">แคมเปญ</span>
+                                <span class="tag">ช่องทาง</span>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-blue-50">
+                        <p class="font-bold text-blue-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; รายงานยอดขายแยกพนักงาน</p>
+                        <p>&#x2022; กรองตามช่วงเวลา (วัน / สัปดาห์ / เดือน)</p>
+                        <p>&#x2022; แยกประเภทสินค้า (ทองแท่ง / รูปพรรณ / ออมทอง)</p>
+                        <p>&#x2022; แยกช่องทาง (หน้าร้าน / ออนไลน์)</p>
+                        <p>&#x2022; เปรียบเทียบพนักงานแต่ละคน</p>
+                    </div>
+                </div>
+
+                <!-- สูตรคอม -->
+                <div class="zone-box">
+                    <div class="zone-title">สูตรคอมมิชชั่น</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>กำหนดได้ตามประเภทสินค้า:
+                                <span class="tag">0.5% ทองแท่ง</span>
+                                <span class="tag">1% รูปพรรณ</span>
+                                <span class="tag">2% ออมทอง</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>คำนวณอัตโนมัติ</span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-orange-50">
+                        <p class="font-bold text-orange-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; ร้านตั้งเปอร์เซ็นต์เองได้ตามประเภทสินค้า</p>
+                        <p>&#x2022; ตั้งคอมพิเศษสำหรับแคมเปญได้</p>
+                        <p>&#x2022; ระบบคำนวณให้อัตโนมัติทุกสิ้นเดือน</p>
+                        <p>&#x2022; ตัวอย่าง: ขายทองแท่ง 5 บาท ยอด 216,250 &times; 0.5% = คอม 1,081 บาท</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expandable: Commission formula -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                    <span class="text-gray-500 font-medium">ตัวอย่างการคำนวณคอมมิชชั่น</span>
+                    <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                    <div class="bg-blue-50 rounded p-2">
+                        <p class="font-bold text-blue-700">ตัวอย่าง: พนักงาน A ขายได้ในเดือนนี้</p>
+                        <p>&#x2022; ทองแท่ง 5 บาท &times; 43,250 = 216,250 &times; <strong>0.5%</strong> = <strong>1,081 บาท</strong></p>
+                        <p>&#x2022; สร้อยทอง 3 เส้น ยอด 85,000 &times; <strong>1%</strong> = <strong>850 บาท</strong></p>
+                        <p>&#x2022; ออมทอง 2 สัญญา ยอด 20,000 &times; <strong>2%</strong> = <strong>400 บาท</strong></p>
+                        <p class="mt-1 font-bold text-blue-800">รวมคอมมิชชั่น: 2,331 บาท</p>
+                    </div>
+                    <div class="bg-amber-50 rounded p-2">
+                        <p class="font-bold text-amber-700">หมายเหตุ:</p>
+                        <p>&#x2022; สูตรคอมมิชชั่นกำหนดได้เองตามร้าน</p>
+                        <p>&#x2022; สามารถตั้งคอมพิเศษสำหรับแคมเปญ</p>
+                        <p>&#x2022; คอมจากช่องทางออนไลน์แยกคิดได้</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== J-5: เงินเดือน ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">J-5</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">เงินเดือน</h2>
+                    <p class="text-gray-400 text-xs">Web — HR Manager / บัญชี</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- คำนวณ -->
+                <div class="zone-box">
+                    <div class="zone-title">คำนวณเงินเดือน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ฐานเงินเดือน + คอมมิชชั่น + OT &minus; หักลา</span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-purple-50">
+                        <p class="font-bold text-purple-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; สูตร: ฐานเงินเดือน + คอมมิชชั่น (จาก J-4) + OT (ชั่วโมงเพิ่ม &times; อัตรา) - หักลา (ถ้าเกินสิทธิ์) - ประกันสังคม - ภาษี</p>
+                        <p>&#x2022; ระบบคำนวณอัตโนมัติทุกสิ้นเดือน</p>
+                        <p>&#x2022; HR ตรวจสอบ &rarr; อนุมัติ &rarr; โอนเงิน</p>
+                    </div>
+                </div>
+
+                <!-- Slip -->
+                <div class="zone-box">
+                    <div class="zone-title">Slip เงินเดือน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>Slip ดิจิทัล:
+                                <span class="tag">PDF</span>
+                                <span class="tag">ดูใน App</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ส่ง Slip ผ่าน LINE</span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-green-50">
+                        <p class="font-bold text-green-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; Slip ดิจิทัล PDF แสดงรายละเอียดครบ (ฐาน / คอม / OT / หัก / สุทธิ)</p>
+                        <p>&#x2022; พนักงานดูใน App ได้ตลอด</p>
+                        <p>&#x2022; ส่ง Slip ผ่าน LINE อัตโนมัติทุกสิ้นเดือน</p>
+                        <p>&#x2022; เก็บประวัติ Slip ย้อนหลังได้</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== J-6: ประเมินพนักงาน ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">J-6</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ประเมินพนักงาน</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ / HR Manager</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- แบบประเมิน -->
+                <div class="zone-box">
+                    <div class="zone-title">แบบประเมินจากลูกค้า</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ส่งแบบประเมินหลังซื้อ (LINE / SMS)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>คะแนนดาว + ความคิดเห็น</span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-amber-50">
+                        <p class="font-bold text-amber-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; ระบบส่งแบบประเมินให้ลูกค้าอัตโนมัติหลังซื้อ (LINE / SMS)</p>
+                        <p>&#x2022; ลูกค้าให้คะแนนดาว 1-5 + เขียนความคิดเห็น</p>
+                        <p>&#x2022; ผลลัพธ์เชื่อมกับพนักงานที่ทำรายการ (จาก Audit Log)</p>
+                        <p>&#x2022; ร้านเลือกได้ว่าจะส่งทุกครั้งหรือสุ่มส่ง</p>
+                    </div>
+                </div>
+
+                <!-- KPI -->
+                <div class="zone-box">
+                    <div class="zone-title">KPI พนักงาน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ตัวชี้วัด:
+                                <span class="tag">ยอดขาย</span>
+                                <span class="tag">ลูกค้า</span>
+                                <span class="tag">คะแนน</span>
+                                <span class="tag">เวลา</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ใช้ตัดสินโบนัส / เลื่อนขั้น</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>รายงาน:
+                                <span class="badge bg-green-100 text-green-700">Top</span>
+                                <span class="badge bg-red-100 text-red-700">Risk</span>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="expand-btn" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')">
+                        <svg class="arrow w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="hidden expand-detail bg-blue-50">
+                        <p class="font-bold text-blue-700 mb-2">รายละเอียดเพิ่มเติม</p>
+                        <p>&#x2022; 4 ตัวชี้วัด: ยอดขาย (40%) + จำนวนลูกค้า (20%) + คะแนนประเมิน (25%) + เวลาเข้างาน (15%)</p>
+                        <p>&#x2022; คะแนนรวม &rarr; จัดอันดับ Top / Risk</p>
+                        <p>&#x2022; ใช้ตัดสินโบนัส / เลื่อนขั้น</p>
+                        <p>&#x2022; ดูรายงานรายเดือน / รายไตรมาส</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expandable: KPI calculation -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                    <span class="text-gray-500 font-medium">KPI คำนวณอย่างไร?</span>
+                    <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                    <div class="bg-blue-50 rounded p-2">
+                        <p class="font-bold text-blue-700">KPI Score = (ยอดขาย &times; 40%) + (ลูกค้า &times; 20%) + (คะแนนประเมิน &times; 25%) + (เวลา &times; 15%)</p>
+                    </div>
+                    <div class="bg-green-50 rounded p-2">
+                        <p class="font-bold text-green-700">&#x2022; ยอดขาย (40%)</p>
+                        <p>เปรียบเทียบกับเป้าหมายที่ตั้งไว้ เช่น เป้า 500,000 ขายได้ 600,000 = 120%</p>
+                    </div>
+                    <div class="bg-purple-50 rounded p-2">
+                        <p class="font-bold text-purple-700">&#x2022; ลูกค้า (20%)</p>
+                        <p>จำนวนลูกค้าใหม่ + ลูกค้าเดิมที่กลับมา</p>
+                    </div>
+                    <div class="bg-amber-50 rounded p-2">
+                        <p class="font-bold text-amber-700">&#x2022; คะแนนประเมิน (25%)</p>
+                        <p>ค่าเฉลี่ยดาวจากลูกค้า (1-5 ดาว)</p>
+                    </div>
+                    <div class="bg-red-50 rounded p-2">
+                        <p class="font-bold text-red-700">&#x2022; เวลา (15%)</p>
+                        <p>เข้างานตรงเวลา ไม่ขาดงาน ไม่ลาบ่อย</p>
+                    </div>
+                    <div class="bg-gray-100 rounded p-2">
+                        <p class="font-bold text-gray-700">สัดส่วน KPI กำหนดได้ตามร้าน — ตัวอย่างข้างต้นเป็นค่าเริ่มต้น</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Tech Stack -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Tech Stack</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">Flutter (พนักงาน)</span>
+                    <span class="tag">NestJS</span>
+                    <span class="tag">PostgreSQL</span>
+                </div>
+            </div>
+
+            <!-- Function list -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">HR &amp; Staff Function List</h3>
+                <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                    <span class="tag">ข้อมูลพนักงาน</span>
+                    <span class="tag">ตารางกะ</span>
+                    <span class="tag">ลงเวลา (QR/GPS)</span>
+                    <span class="tag">ขอลา/อนุมัติ</span>
+                    <span class="tag">คอมมิชชั่น</span>
+                    <span class="tag">คำนวณเงินเดือน</span>
+                    <span class="tag">Slip ดิจิทัล</span>
+                    <span class="tag">ประเมินพนักงาน</span>
+                    <span class="tag">KPI</span>
+                </div>
+            </div>
+
+            <!-- Third-Party -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Third-Party Integration</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">LINE Messaging API</span>
+                </div>
+            </div>
+
+            <!-- Back link -->
+            <div class="pt-4 border-t border-gray-200 flex items-center justify-between">
+                <a href="index.html" class="inline-flex items-center gap-2 text-[#C41E3A] hover:text-red-800 transition-colors text-sm font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400">All-in-One Gold Platform &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

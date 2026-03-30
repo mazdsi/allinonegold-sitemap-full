@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module I: AI & Customer Care แชทบอท & ดูแลลูกค้า — All-in-One Gold Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: { accent: '#C41E3A' },
+                        gray: { 50:'#fafafa', 100:'#f5f5f5', 150:'#eeeeee', 200:'#e5e5e5', 300:'#d4d4d4', 400:'#a3a3a3', 500:'#737373', 600:'#525252', 700:'#404040', 800:'#262626', 900:'#171717' }
+                    },
+                    fontFamily: { thai: ['Noto Sans Thai', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        .page-card { transition: all 0.3s ease; border: 1px solid #e5e5e5; }
+        .page-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(196, 30, 58, 0.08); border-color: #C41E3A40; }
+        .section-dot { width: 7px; height: 7px; border-radius: 50%; background: #C41E3A; display: inline-block; margin-right: 8px; flex-shrink: 0; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .red-line { width: 48px; height: 3px; background: #C41E3A; border-radius: 4px; }
+        .quick-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; background: #C41E3A; color: #fff; transition: background 0.2s; }
+        .quick-btn:hover { background: #a01830; }
+        .zone-box { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; }
+        .zone-title { color: #C41E3A; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+        .item-line { display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: #404040; line-height: 1.6; }
+        .item-line .section-dot { margin-top: 7px; }
+        .tag { display: inline-block; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 6px; padding: 1px 8px; font-size: 0.75rem; color: #525252; margin: 1px 2px; }
+    .zone-expand-btn { display: flex; align-items: center; gap: 6px; margin-top: 14px; padding: 8px 14px; border-radius: 8px; border: 1px dashed #d4d4d4; background: #fff; cursor: pointer; font-size: 0.78rem; color: #737373; transition: all 0.2s; width: 100%; }
+    .zone-expand-btn:hover { border-color: #C41E3A; color: #C41E3A; background: #fef2f4; }
+    .zone-expand-btn .arrow { transition: transform 0.2s; }
+    .zone-expand-btn.open .arrow { transform: rotate(90deg); }
+    .zone-detail { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 8px; background: #fff; border: 1px solid #e5e5e5; font-size: 0.78rem; color: #525252; line-height: 1.7; }
+    .zone-detail.show { display: block; }
+    .zone-detail p { margin: 2px 0; }
+    </style>
+</head>
+<body class="bg-[#f5f5f5] text-gray-800 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <!-- Top row: back + branding -->
+            <div class="flex items-center justify-between mb-4">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-[#C41E3A] transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400 tracking-wide font-medium">All-in-One Gold / AI &amp; Customer Care</span>
+            </div>
+
+            <!-- Title -->
+            <div class="flex items-center gap-4 mb-3">
+                <div class="w-12 h-12 bg-[#C41E3A] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow">I</div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#C41E3A]">AI &amp; Customer Care Site Map</h1>
+                    <p class="text-gray-500 text-xs mt-0.5">Module I: AI แชทบอท &amp; ดูแลลูกค้า</p>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-sm leading-relaxed max-w-3xl mb-3">
+                AI ตอบแชทอัตโนมัติทุกช่องทาง + วิเคราะห์ลูกค้า
+            </p>
+
+            <!-- Meta bar -->
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Platform:</span>
+                    <span class="text-gray-700 font-medium ml-1">LINE OA / Facebook Messenger / Web Chat</span>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Users:</span>
+                    <span class="text-[#C41E3A] font-medium ml-1">ลูกค้า</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">ผู้จัดการ</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">แอดมิน</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2">
+                <span class="text-gray-400 text-xs self-center mr-1">Quick Actions:</span>
+                <button class="quick-btn">ดูแชท</button>
+                <button class="quick-btn">ตั้งค่า AI</button>
+                <button class="quick-btn">วิเคราะห์ลูกค้า</button>
+                <button class="quick-btn">กลุ่มเสี่ยง</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Cards -->
+    <main class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+
+        <!-- ===== I-1: AI Chatbot Dashboard ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">I-1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">AI Chatbot Dashboard</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ / แอดมิน</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- สถิติแชท -->
+                <div class="zone-box">
+                    <div class="zone-title">สถิติแชท</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>จำนวนแชท/วัน</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ตอบเอง (AI) vs ส่งต่อคน</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>หัวข้อยอดนิยม</span>
+                        </div>
+                    </div>
+                    <button class="zone-expand-btn" onclick="toggleZoneDetail(this)">
+                        <svg class="arrow w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="zone-detail">
+                        <p>&#x2022; จำนวนแชทต่อวัน / สัปดาห์ / เดือน</p>
+                        <p>&#x2022; AI ตอบเองกี่% vs ส่งต่อพนักงานกี่%</p>
+                        <p>&#x2022; หัวข้อยอดนิยม: ราคาทอง / ออมทอง / จำนำ</p>
+                        <p>&#x2022; ช่วงเวลาที่มีแชทมากที่สุด</p>
+                        <p>&#x2022; กราฟแนวโน้มการใช้งาน</p>
+                    </div>
+                </div>
+
+                <!-- รายการแชท -->
+                <div class="zone-box">
+                    <div class="zone-title">รายการแชทล่าสุด</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>กรอง:
+                                <span class="tag">ช่องทาง</span>
+                                <span class="tag">สถานะ</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แชทส่งต่อพนักงาน:
+                                <span class="badge bg-amber-100 text-amber-700">รอตอบ</span>
+                                <span class="badge bg-green-100 text-green-700">ตอบแล้ว</span>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="zone-expand-btn" onclick="toggleZoneDetail(this)">
+                        <svg class="arrow w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="zone-detail">
+                        <p class="font-semibold text-gray-700 mb-1">รายการแชท:</p>
+                        <p>&#x2022; แชทล่าสุดทั้งหมด กรองตามช่องทาง (LINE / FB / Web)</p>
+                        <p>&#x2022; กรองตามสถานะ: AI ตอบ / ส่งต่อคน / จบแล้ว</p>
+                        <p>&#x2022; กดดูประวัติแชทแต่ละรายการได้</p>
+                        <p class="font-semibold text-gray-700 mt-2 mb-1">แชทส่งต่อ:</p>
+                        <p>&#x2022; แชทที่ AI ตอบไม่ได้ &rarr; ส่งต่อพนักงาน</p>
+                        <p>&#x2022; สถานะ: <span class="badge bg-red-100 text-red-700">รอตอบ (เร่งด่วน)</span> <span class="badge bg-amber-100 text-amber-700">กำลังตอบ</span> <span class="badge bg-green-100 text-green-700">ตอบแล้ว</span></p>
+                        <p>&#x2022; แจ้งเตือนพนักงานเมื่อมีแชทรอ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== I-2: ตั้งค่า AI ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">I-2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ตั้งค่า AI</h2>
+                    <p class="text-gray-400 text-xs">Web — แอดมิน</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- Knowledge Base -->
+                <div class="zone-box">
+                    <div class="zone-title">Knowledge Base</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ข้อมูลร้าน / ราคาทอง</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เงื่อนไขออมทอง / จำนำ</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ตั้ง Prompt (System Prompt)</span>
+                        </div>
+                    </div>
+                    <button class="zone-expand-btn" onclick="toggleZoneDetail(this)">
+                        <svg class="arrow w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="zone-detail">
+                        <p class="font-semibold text-gray-700 mb-1">Knowledge Base:</p>
+                        <p>&#x2022; ข้อมูลร้าน: ที่อยู่ / เวลาเปิด-ปิด / สาขา</p>
+                        <p>&#x2022; ราคาทอง: ดึง Real-time</p>
+                        <p>&#x2022; เงื่อนไขออมทอง: ขั้นต่ำ / ล็อคราคา / ถอน</p>
+                        <p>&#x2022; เงื่อนไขจำนำ: วงเงิน / ดอกเบี้ย</p>
+                        <p>&#x2022; สินค้าที่มี, FAQ บ่อยๆ</p>
+                        <p>&#x2022; อัปเดตได้ตลอด</p>
+                        <p class="font-semibold text-gray-700 mt-2 mb-1">ตั้ง Prompt:</p>
+                        <p>&#x2022; กำหนดบุคลิก AI: สุภาพ / เป็นกันเอง</p>
+                        <p>&#x2022; ภาษา: ไทย / อังกฤษ</p>
+                        <p>&#x2022; รูปแบบการตอบ</p>
+                    </div>
+                </div>
+
+                <!-- เงื่อนไข + Provider -->
+                <div class="zone-box">
+                    <div class="zone-title">เงื่อนไข + AI Provider</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เงื่อนไขส่งต่อพนักงาน (เมื่อ AI ตอบไม่ได้/ลูกค้าขอ)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เลือก AI Provider:
+                                <span class="tag">Claude API</span>
+                                <span class="tag">ChatGPT API</span>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="zone-expand-btn" onclick="toggleZoneDetail(this)">
+                        <svg class="arrow w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="zone-detail">
+                        <p class="font-semibold text-gray-700 mb-1">เงื่อนไขส่งต่อพนักงาน:</p>
+                        <p>&#x2022; ลูกค้าขอคุยกับคน</p>
+                        <p>&#x2022; คำถามซับซ้อนที่ AI ตอบไม่ได้</p>
+                        <p>&#x2022; ลูกค้าร้องเรียน</p>
+                        <p>&#x2022; ธุรกรรมที่ต้องการยืนยัน</p>
+                        <p class="font-semibold text-gray-700 mt-2 mb-1">AI Provider:</p>
+                        <p>&#x2022; Claude API (Anthropic): ตอบภาษาไทยดี ราคา ~$3/1M tokens</p>
+                        <p>&#x2022; ChatGPT API (OpenAI): รองรับหลายภาษา ราคา ~$2.50/1M tokens</p>
+                        <p>&#x2022; เปลี่ยนได้ตลอดไม่ต้องแก้โค้ด</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expandable: AI Provider comparison -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                    <span class="text-gray-500 font-medium">AI Provider เปรียบเทียบ Claude vs ChatGPT</span>
+                    <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                    <div class="bg-purple-50 rounded p-2">
+                        <p class="font-bold text-purple-700">Claude API (Anthropic)</p>
+                        <p>&#x2022; เก่งเรื่องความปลอดภัย ตอบรอบคอบ ไม่หลอน</p>
+                        <p>&#x2022; Context window ใหญ่ (รองรับ Knowledge Base ยาว)</p>
+                        <p>&#x2022; ราคา: ~$3-15 / 1M tokens (ขึ้นกับ model)</p>
+                    </div>
+                    <div class="bg-green-50 rounded p-2">
+                        <p class="font-bold text-green-700">ChatGPT API (OpenAI)</p>
+                        <p>&#x2022; Ecosystem ใหญ่ มี Plugin/Tool มาก</p>
+                        <p>&#x2022; รองรับภาษาไทยดี</p>
+                        <p>&#x2022; ราคา: ~$0.50-60 / 1M tokens (ขึ้นกับ model)</p>
+                    </div>
+                    <div class="bg-blue-50 rounded p-2">
+                        <p class="font-bold text-blue-700">แนะนำ:</p>
+                        <p>ระบบรองรับทั้งสอง — ร้านเลือกได้ตามงบประมาณและความต้องการ สลับ Provider ได้ทุกเมื่อ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== I-3: วิเคราะห์ลูกค้า ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">I-3</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">วิเคราะห์ลูกค้า</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ / แอดมิน</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- Phase 1: Rule-Based -->
+                <div class="zone-box">
+                    <div class="zone-title">Phase 1 — Rule-Based</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span><span class="badge bg-green-100 text-green-700">&#x1F7E2; ประจำ</span> &ge;3 ครั้ง/ปี</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span><span class="badge bg-amber-100 text-amber-700">&#x1F7E1; ใหม่</span> &le;3 เดือน</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span><span class="badge bg-red-100 text-red-700">&#x1F534; เสี่ยงหาย</span> &ge;90 วัน ไม่กลับมา</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span><span class="badge bg-purple-100 text-purple-700">&#x2B50; ควร Follow</span> ยอดสูง + ไม่มานาน</span>
+                        </div>
+                    </div>
+                    <button class="zone-expand-btn" onclick="toggleZoneDetail(this)">
+                        <svg class="arrow w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="zone-detail">
+                        <p>&#x1F7E2; <strong>ประจำ:</strong> ซื้อ &ge;3 ครั้ง/ปี</p>
+                        <p>&#x1F7E1; <strong>ใหม่:</strong> สมัคร &le;3 เดือน</p>
+                        <p>&#x1F534; <strong>เสี่ยงหาย:</strong> ไม่มา &ge;90 วัน</p>
+                        <p>&#x2B50; <strong>ควร Follow:</strong> ยอดสูง + ไม่มานาน</p>
+                        <p class="mt-1">&#x2022; ระบบตรวจสอบทุกวันอัตโนมัติ</p>
+                        <p>&#x2022; ไม่ต้องมีข้อมูลมากก็เริ่มได้</p>
+                    </div>
+                </div>
+
+                <!-- Phase 2: AI -->
+                <div class="zone-box">
+                    <div class="zone-title">Phase 2 — AI Analytics</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>คาดการณ์ซื้อซ้ำ (Predict Repeat Purchase)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แนะนำสินค้าเฉพาะบุคคล (Personalized Recommendation)</span>
+                        </div>
+                    </div>
+                    <button class="zone-expand-btn" onclick="toggleZoneDetail(this)">
+                        <svg class="arrow w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="zone-detail">
+                        <p>&#x2022; เพิ่มทีหลังเมื่อมีข้อมูล &ge;6-12 เดือน</p>
+                        <p>&#x2022; คาดการณ์ซื้อซ้ำ: ลูกค้าที่น่าจะซื้อเร็วๆ นี้</p>
+                        <p>&#x2022; แนะนำสินค้าเฉพาะบุคคล: ชอบลายอะไร น้ำหนักเท่าไหร่</p>
+                        <p>&#x2022; แบ่งกลุ่มอัตโนมัติด้วย AI Clustering</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expandable: Rule-Based vs AI -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden">
+                <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                    <span class="text-gray-500 font-medium">Rule-Based vs AI — ความแตกต่างของ 2 เฟส</span>
+                    <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                    <div class="bg-blue-50 rounded p-2">
+                        <p class="font-bold text-blue-700">Phase 1: Rule-Based (เริ่มใช้ได้ทันที)</p>
+                        <p>&#x2022; ใช้กฎง่ายๆ เช่น จำนวนครั้งที่ซื้อ, วันที่ซื้อล่าสุด, ยอดรวม</p>
+                        <p>&#x2022; ไม่ต้องใช้ AI — ทำงานด้วย SQL Query ปกติ</p>
+                        <p>&#x2022; เหมาะกับร้านที่เพิ่งเริ่มใช้ระบบ มีข้อมูลน้อย</p>
+                    </div>
+                    <div class="bg-green-50 rounded p-2">
+                        <p class="font-bold text-green-700">Phase 2: AI Analytics (เมื่อมีข้อมูลมากพอ)</p>
+                        <p>&#x2022; ใช้ Machine Learning วิเคราะห์รูปแบบพฤติกรรม</p>
+                        <p>&#x2022; คาดการณ์ว่าลูกค้าคนไหนจะซื้ออีก/หายไป</p>
+                        <p>&#x2022; แนะนำสินค้าเฉพาะบุคคล จากประวัติซื้อ</p>
+                        <p class="text-green-600 mt-1">ต้องการข้อมูลอย่างน้อย 6-12 เดือน จึงจะแม่นยำ</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== I-4: แชท (App — ลูกค้า) ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">I-4</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">แชท (App &mdash; ลูกค้า)</h2>
+                    <p class="text-gray-400 text-xs">LINE OA / Facebook Messenger / Web Chat — ลูกค้า</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <!-- พิมพ์ถาม AI -->
+                <div class="zone-box">
+                    <div class="zone-title">AI ตอบ 24 ชม.</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>พิมพ์ถาม AI ตลอด 24 ชั่วโมง</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ถามได้:
+                                <span class="tag">ราคาทอง</span>
+                                <span class="tag">ออมทอง</span>
+                                <span class="tag">จำนำ</span>
+                                <span class="tag">สินค้า</span>
+                            </span>
+                        </div>
+                    </div>
+                    <button class="zone-expand-btn" onclick="toggleZoneDetail(this)">
+                        <svg class="arrow w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="zone-detail">
+                        <p>&#x2022; AI ตอบ 24 ชม. ไม่ต้องรอพนักงาน</p>
+                        <p>&#x2022; ถามได้: ราคาทองวันนี้ / วิธีออมทอง / เงื่อนไขจำนำ / สินค้าที่มี / สาขาใกล้ที่สุด</p>
+                    </div>
+                </div>
+
+                <!-- ส่งต่อพนักงาน -->
+                <div class="zone-box">
+                    <div class="zone-title">ส่งต่อพนักงาน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ขอคุยกับพนักงาน &rarr; ส่งต่อทันที</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>AI ตอบไม่ได้ &rarr; ส่งต่ออัตโนมัติ</span>
+                        </div>
+                    </div>
+                    <button class="zone-expand-btn" onclick="toggleZoneDetail(this)">
+                        <svg class="arrow w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        <span>ดูรายละเอียดเพิ่มเติม</span>
+                    </button>
+                    <div class="zone-detail">
+                        <p>&#x2022; ลูกค้าพิมพ์ "ขอคุยกับพนักงาน" &rarr; AI ส่งต่อทันที &rarr; พนักงานรับช่วงต่อ</p>
+                        <p>&#x2022; แจ้งเตือนพนักงานทาง Internal Notification</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Tech Stack -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Tech Stack</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">NestJS</span>
+                    <span class="tag">PostgreSQL</span>
+                </div>
+            </div>
+
+            <!-- Function list -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">AI &amp; Customer Care Function List</h3>
+                <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                    <span class="tag">AI Chatbot</span>
+                    <span class="tag">Knowledge Base</span>
+                    <span class="tag">Prompt Management</span>
+                    <span class="tag">ส่งต่อพนักงาน</span>
+                    <span class="tag">วิเคราะห์ลูกค้า (Rule-Based)</span>
+                    <span class="tag">วิเคราะห์ลูกค้า (AI)</span>
+                    <span class="tag">กลุ่มเสี่ยง</span>
+                    <span class="tag">แนะนำสินค้า</span>
+                </div>
+            </div>
+
+            <!-- Third-Party -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Third-Party Integration</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">Claude API / ChatGPT API</span>
+                    <span class="tag">LINE Messaging API</span>
+                </div>
+            </div>
+
+            <!-- Back link -->
+            <div class="pt-4 border-t border-gray-200 flex items-center justify-between">
+                <a href="index.html" class="inline-flex items-center gap-2 text-[#C41E3A] hover:text-red-800 transition-colors text-sm font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400">All-in-One Gold Platform &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    function toggleZoneDetail(btn) {
+        btn.classList.toggle('open');
+        const detail = btn.nextElementSibling;
+        detail.classList.toggle('show');
+    }
+    </script>
+</body>
+</html>

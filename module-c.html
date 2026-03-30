@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module C: CRM ระบบสมาชิก — All-in-One Gold Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: { accent: '#C41E3A' },
+                        gray: { 50:'#fafafa', 100:'#f5f5f5', 150:'#eeeeee', 200:'#e5e5e5', 300:'#d4d4d4', 400:'#a3a3a3', 500:'#737373', 600:'#525252', 700:'#404040', 800:'#262626', 900:'#171717' }
+                    },
+                    fontFamily: { thai: ['Noto Sans Thai', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        .page-card { transition: all 0.3s ease; border: 1px solid #e5e5e5; }
+        .page-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(196, 30, 58, 0.08); border-color: #C41E3A40; }
+        .section-dot { width: 7px; height: 7px; border-radius: 50%; background: #C41E3A; display: inline-block; margin-right: 8px; flex-shrink: 0; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .red-line { width: 48px; height: 3px; background: #C41E3A; border-radius: 4px; }
+        .quick-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; background: #C41E3A; color: #fff; transition: background 0.2s; }
+        .quick-btn:hover { background: #a01830; }
+        .zone-box { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; }
+        .zone-title { color: #C41E3A; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+        .item-line { display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: #404040; line-height: 1.6; }
+        .item-line .section-dot { margin-top: 7px; }
+        .tag { display: inline-block; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 6px; padding: 1px 8px; font-size: 0.75rem; color: #525252; margin: 1px 2px; }
+        .status-tag-green { background: #dcfce7; color: #15803d; }
+        .status-tag-yellow { background: #fef9c3; color: #a16207; }
+        .status-tag-red { background: #fee2e2; color: #dc2626; }
+        .status-tag-star { background: #fef3c7; color: #d97706; }
+    </style>
+</head>
+<body class="bg-[#f5f5f5] text-gray-800 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <!-- Top row: back + branding -->
+            <div class="flex items-center justify-between mb-4">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-[#C41E3A] transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400 tracking-wide font-medium">All-in-One Gold / CRM</span>
+            </div>
+
+            <!-- Title -->
+            <div class="flex items-center gap-4 mb-3">
+                <div class="w-12 h-12 bg-[#C41E3A] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow">C</div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#C41E3A]">CRM Site Map</h1>
+                    <p class="text-gray-500 text-xs mt-0.5">Module C: ระบบสมาชิก & แต้ม & วิเคราะห์</p>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-sm leading-relaxed max-w-3xl mb-4">
+                สมัครสมาชิก สะสมแต้ม แลกส่วนลด ประวัติลูกค้า 360° วิเคราะห์ลูกค้าอัตโนมัติ แบ่งกลุ่ม ส่งข้อความ LINE ตามกลุ่ม
+            </p>
+
+            <!-- Meta bar -->
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Platform:</span>
+                    <span class="text-gray-700 font-medium ml-1">LINE LIFF / Web / POS</span>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Users:</span>
+                    <span class="text-[#C41E3A] font-medium ml-1">ลูกค้า</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">แคชเชียร์</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">ผู้จัดการ</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">แอดมิน</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2">
+                <span class="text-gray-400 text-xs self-center mr-1">Quick Actions:</span>
+                <button class="quick-btn">สมัครสมาชิก</button>
+                <button class="quick-btn">ค้นหาลูกค้า</button>
+                <button class="quick-btn">ดูแต้ม</button>
+                <button class="quick-btn">ส่งข้อความกลุ่ม</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Cards -->
+    <main class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+
+        <!-- ===== C-1: สมัครสมาชิก ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">C-1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">สมัครสมาชิก</h2>
+                    <p class="text-gray-400 text-xs">LIFF / Web / POS</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
+                <!-- ลูกค้าสมัครเอง -->
+                <div class="zone-box">
+                    <div class="zone-title">ลูกค้าสมัครเอง (LIFF/Web)</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>กรอกชื่อ / เบอร์โทร / วันเกิด</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ผูก LINE Account อัตโนมัติ</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ยืนยัน OTP ทาง SMS</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ยอมรับเงื่อนไข / PDPA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- พนักงานสมัครให้ -->
+                <div class="zone-box">
+                    <div class="zone-title">พนักงานสมัครให้ (POS)</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แคชเชียร์กรอกข้อมูลแทน</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>สแกนบัตรประชาชน / กรอกมือ</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ส่ง SMS ให้ลูกค้าผูก LINE ภายหลัง</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KYC -->
+                <div class="zone-box">
+                    <div class="zone-title">KYC (ยืนยันตัวตน)</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ถ่ายบัตรประชาชน หน้า-หลัง</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ผู้จัดการอนุมัติ KYC</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>สถานะ:
+                                <span class="badge bg-amber-100 text-amber-700">รอตรวจ</span>
+                                <span class="badge bg-green-100 text-green-700">ผ่าน</span>
+                                <span class="badge bg-red-100 text-red-700">ไม่ผ่าน</span>
+                            </span>
+                        </div>
+                        <!-- KYC - expandable -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                                <span class="flex items-center gap-2">
+                                    <span class="section-dot flex-shrink-0"></span>
+                                    <span>KYC คืออะไร?</span>
+                                </span>
+                                <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                                <p><strong>KYC = Know Your Customer</strong> — ยืนยันตัวตนด้วยบัตรประชาชน</p>
+                                <p><strong>ทำไมต้องมี?</strong></p>
+                                <ul class="space-y-1 ml-3">
+                                    <li>• ป้องกันการสวมสิทธิ์</li>
+                                    <li>• ป้องกันการฟอกเงิน</li>
+                                </ul>
+                                <p><strong>ขั้นตอน:</strong></p>
+                                <div class="flex flex-wrap items-center gap-2 text-xs text-gray-600">
+                                    <span class="tag">อัปโหลดรูปบัตร</span>
+                                    <span class="text-gray-300">&rarr;</span>
+                                    <span class="tag">รอแอดมินอนุมัติ</span>
+                                    <span class="text-gray-300">&rarr;</span>
+                                    <span class="tag">แจ้งเตือน LINE/SMS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success flow -->
+            <div class="zone-box">
+                <div class="zone-title">เมื่อสมัครสำเร็จ</div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+                    <span class="tag">สร้าง Member ID</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">ได้แต้มต้อนรับ</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">LINE แจ้งเตือน</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">เข้า Customer 360°</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== C-2: โปรไฟล์+แต้ม ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">C-2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">โปรไฟล์ + แต้ม</h2>
+                    <p class="text-gray-400 text-xs">LIFF / Web — ลูกค้า</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- ข้อมูลส่วนตัว -->
+                <div class="zone-box">
+                    <div class="zone-title">ข้อมูลส่วนตัว</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ชื่อ / เบอร์โทร / วันเกิด / LINE ID</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แก้ไขข้อมูลได้ (ยืนยัน OTP เมื่อเปลี่ยนเบอร์)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- แต้มคงเหลือ -->
+                <div class="zone-box">
+                    <div class="zone-title">แต้มคงเหลือ + ประวัติ</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span><strong>แต้มคงเหลือ</strong> แสดงเด่น</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ประวัติได้แต้ม:
+                                <span class="tag">ซื้อทอง</span>
+                                <span class="tag">ออมทอง</span>
+                                <span class="tag">ชวนเพื่อน</span>
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ประวัติใช้แต้ม + แต้มหมดอายุเมื่อไหร่</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- แลกแต้ม -->
+            <div class="zone-box">
+                <div class="zone-title">แลกแต้ม &rarr; ส่วนลด</div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600 mb-3">
+                    <span class="tag">เลือกแต้มที่จะแลก</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">ได้ส่วนลด (คูปอง)</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">แสดง QR Code</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">สแกนตอนซื้อที่ POS</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">หมดอายุ X วัน</span>
+                </div>
+                <!-- แลกแต้ม - expandable -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                        <span class="flex items-center gap-2">
+                            <span class="section-dot flex-shrink-0"></span>
+                            <span>รายละเอียดการแลกแต้ม</span>
+                        </span>
+                        <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                        <p><strong>ตัวอย่างอัตราแลก:</strong> 500 แต้ม = ลด &#x0E3F;100 ค่ากำเหน็จ</p>
+                        <ul class="space-y-1 ml-3">
+                            <li>• แลกแล้วได้ <strong>QR Code ส่วนลด</strong> แสดงให้พนักงานสแกนตอนซื้อ</li>
+                            <li>• หมดอายุ X วันหลังแลก</li>
+                            <li>• ร้านตั้งอัตราแลกเองได้</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== C-3: Customer 360° ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">C-3</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">Customer 360°</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ / POS</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <!-- ข้อมูลหลัก -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">ส่วนบน — ข้อมูลหลัก (หน้าจอเดียวรวมทุกข้อมูล)</div>
+                <div class="space-y-3">
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span><strong>ชื่อ</strong> / เบอร์โทร / LINE ID / วันเกิด</span>
+                    </div>
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span><strong>ยอดซื้อสะสม</strong> / แต้มคงเหลือ / กลุ่มลูกค้า</span>
+                    </div>
+                    <!-- 360° - expandable -->
+                    <div class="border border-gray-200 rounded-lg overflow-hidden">
+                        <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                            <span class="flex items-center gap-2">
+                                <span class="section-dot flex-shrink-0"></span>
+                                <span>360° คืออะไร?</span>
+                            </span>
+                            <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                        <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                            <p><strong>หน้าจอเดียวรวมทุกข้อมูลลูกค้า:</strong> ซื้อ-ขาย / ออมทอง / จำนำ / งานซ่อม / แต้ม / พฤติกรรม</p>
+                            <p><strong>ทำไมสำคัญ?</strong> พนักงานทุกคนเข้าใจลูกค้าทันทีโดยไม่ต้องถาม</p>
+                            <div class="bg-gray-50 rounded p-2 font-mono text-xs">
+                                <div><strong>ตัวอย่าง:</strong></div>
+                                <div>"คุณสมศรี ยอดสะสม 850K, ออมทอง 0.85 บาท,</div>
+                                <div>จำนำค้าง 1 รายการ ใกล้ครบ 22 วัน, แต้ม 8,500"</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+                <div class="zone-box">
+                    <div class="zone-title">Tab: ซื้อ-ขาย</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แสดง 20 รายการล่าสุด + ปุ่ม "ดูทั้งหมด"</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>วันที่ / ประเภท / รายการ / ยอด</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-box">
+                    <div class="zone-title">Tab: ออมทอง</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ยอดสะสม (กรัม/บาท)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ราคาทุนเฉลี่ย / มูลค่าปัจจุบัน / กำไร-ขาดทุน</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-box">
+                    <div class="zone-title">Tab: จำนำ</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>สัญญาค้างอยู่ (เลข/วงเงิน/ครบกำหนด)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>สัญญาปิดแล้ว</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-box">
+                    <div class="zone-title">Tab: งานซ่อม</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>รายการงานซ่อม / สั่งทำ / แก้ไซส์</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>สถานะ / วันนัดรับ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-box">
+                    <div class="zone-title">Tab: แต้ม</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>แต้มคงเหลือ / ประวัติได้-ใช้ / หมดอายุ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-box">
+                    <div class="zone-title">Notes</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>พนักงานเพิ่ม Note ได้ (ชื่อ+วันที่+ข้อความ)</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เช่น "ลูกค้าสนใจทองแท่ง 5 บาท"</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== C-4: รายชื่อ+วิเคราะห์ ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">C-4</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">รายชื่อ + วิเคราะห์ลูกค้า</h2>
+                    <p class="text-gray-400 text-xs">Web — ผู้จัดการ / แอดมิน</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <!-- สรุป -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">สรุปภาพรวม</div>
+                <div class="flex flex-wrap gap-4 text-sm text-gray-600">
+                    <div class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-center min-w-[120px]">
+                        <div class="text-lg font-bold text-gray-900">ทั้งหมด</div>
+                        <div class="text-xs text-gray-400">สมาชิกรวม</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-center min-w-[120px]">
+                        <div class="text-lg font-bold text-[#C41E3A]">ใหม่เดือนนี้</div>
+                        <div class="text-xs text-gray-400">สมัครเดือนนี้</div>
+                    </div>
+                    <div class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-center min-w-[120px]">
+                        <div class="text-lg font-bold text-green-600">ผูก LINE %</div>
+                        <div class="text-xs text-gray-400">อัตราผูก LINE</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ตาราง -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">ตารางรายชื่อลูกค้า</div>
+                <div class="space-y-3">
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span><strong>คอลัมน์:</strong> ชื่อ / เบอร์ / วันสมัคร / ยอดซื้อสะสม / ครั้งสุดท้าย / LINE / กลุ่ม</span>
+                    </div>
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span><strong>กรอง:</strong>
+                            <span class="tag">ผูก LINE / ไม่ผูก</span>
+                            <span class="tag">กลุ่มลูกค้า</span>
+                            <span class="tag">ช่วงยอดซื้อ</span>
+                        </span>
+                    </div>
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span><strong>Export:</strong> CSV / Excel</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- วิเคราะห์ -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">วิเคราะห์ลูกค้าอัตโนมัติ</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="bg-white border border-green-200 rounded-lg p-3">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-lg">&#x1F7E2;</span>
+                            <span class="font-semibold text-sm text-green-700">ลูกค้าประจำ</span>
+                        </div>
+                        <p class="text-xs text-gray-500">ซื้อ &ge;3 ครั้ง/ปี</p>
+                    </div>
+                    <div class="bg-white border border-yellow-200 rounded-lg p-3">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-lg">&#x1F7E1;</span>
+                            <span class="font-semibold text-sm text-yellow-700">ลูกค้าใหม่</span>
+                        </div>
+                        <p class="text-xs text-gray-500">สมัคร &le;3 เดือน</p>
+                    </div>
+                    <div class="bg-white border border-red-200 rounded-lg p-3">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-lg">&#x1F534;</span>
+                            <span class="font-semibold text-sm text-red-700">เสี่ยงหาย</span>
+                        </div>
+                        <p class="text-xs text-gray-500">ไม่มา &ge;90 วัน</p>
+                    </div>
+                    <div class="bg-white border border-amber-200 rounded-lg p-3">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-lg">&#x2B50;</span>
+                            <span class="font-semibold text-sm text-amber-700">ควร Follow</span>
+                        </div>
+                        <p class="text-xs text-gray-500">ยอดสูง + ไม่มานาน + คาดการณ์ซื้อซ้ำ</p>
+                    </div>
+                </div>
+                <!-- แบ่งกลุ่มอัตโนมัติ - expandable -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                        <span class="flex items-center gap-2">
+                            <span class="section-dot flex-shrink-0"></span>
+                            <span>รายละเอียดการแบ่งกลุ่มอัตโนมัติ</span>
+                        </span>
+                        <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                        <p><strong>Rule-Based Phase 1:</strong></p>
+                        <ul class="space-y-1 ml-3">
+                            <li>• &#x1F7E2; <strong>ประจำ</strong> — ซื้อ &ge;3 ครั้ง/ปี</li>
+                            <li>• &#x1F7E1; <strong>ใหม่</strong> — สมัคร &le;3 เดือน</li>
+                            <li>• &#x1F534; <strong>เสี่ยงหาย</strong> — ไม่มา &ge;90 วัน</li>
+                            <li>• &#x2B50; <strong>ควร Follow</strong> — ยอดสูง + ไม่มานาน</li>
+                        </ul>
+                        <p>ระบบตรวจสอบทุกวันอัตโนมัติ</p>
+                        <p><strong>Phase 2 AI:</strong></p>
+                        <ul class="space-y-1 ml-3">
+                            <li>• คาดการณ์ซื้อซ้ำ</li>
+                            <li>• แนะนำสินค้าเฉพาะบุคคล</li>
+                            <li>• ต้องมีข้อมูล &ge;6 เดือนก่อน</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ส่งข้อความ LINE -->
+            <div class="zone-box">
+                <div class="zone-title">ส่งข้อความ LINE ตามกลุ่ม</div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600 mb-3">
+                    <span class="tag">เลือกกลุ่มลูกค้า</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">เขียนข้อความ + แนบรูป/คูปอง</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">Preview ก่อนส่ง</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">ส่ง</span>
+                    <span class="text-gray-300">&rarr;</span>
+                    <span class="tag">สถิติ (ส่งสำเร็จ/เปิดอ่าน)</span>
+                </div>
+                <!-- ส่งข้อความกลุ่ม - expandable -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                        <span class="flex items-center gap-2">
+                            <span class="section-dot flex-shrink-0"></span>
+                            <span>รายละเอียดการส่งข้อความกลุ่ม</span>
+                        </span>
+                        <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                        <p><strong>เลือกกลุ่มเป้าหมาย:</strong></p>
+                        <div class="flex flex-wrap gap-1 ml-3">
+                            <span class="tag">ประจำ</span>
+                            <span class="tag">เสี่ยงหาย</span>
+                            <span class="tag">ใหม่</span>
+                            <span class="tag">ทุกคนที่ผูก LINE</span>
+                            <span class="tag">เฉพาะบุคคล</span>
+                        </div>
+                        <ul class="space-y-1 ml-3">
+                            <li>• เขียนข้อความ + แนบรูป/คูปอง</li>
+                            <li>• Preview ก่อนส่ง</li>
+                            <li>• สถิติ: ส่งสำเร็จ / เปิดอ่าน</li>
+                        </ul>
+                        <p class="text-[#C41E3A]"><strong>* เฉพาะลูกค้าที่ผูก LINE เท่านั้น</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Tech Stack -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Tech Stack</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">LINE LIFF SDK</span>
+                    <span class="tag">NestJS</span>
+                    <span class="tag">PostgreSQL</span>
+                </div>
+            </div>
+
+            <!-- Function list -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">CRM Function List</h3>
+                <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                    <span class="tag">สมัครสมาชิก</span>
+                    <span class="tag">KYC ยืนยันตัวตน</span>
+                    <span class="tag">โปรไฟล์ลูกค้า</span>
+                    <span class="tag">สะสมแต้ม</span>
+                    <span class="tag">แลกแต้ม/ส่วนลด</span>
+                    <span class="tag">Customer 360°</span>
+                    <span class="tag">วิเคราะห์ลูกค้า</span>
+                    <span class="tag">แบ่งกลุ่มอัตโนมัติ</span>
+                    <span class="tag">ส่งข้อความ LINE กลุ่ม</span>
+                    <span class="tag">Export รายชื่อ</span>
+                </div>
+            </div>
+
+            <!-- Third-Party -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Third-Party Integration</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">LINE Messaging API</span>
+                    <span class="tag">SMS Gateway</span>
+                </div>
+            </div>
+
+            <!-- Back link -->
+            <div class="pt-4 border-t border-gray-200 flex items-center justify-between">
+                <a href="index.html" class="inline-flex items-center gap-2 text-[#C41E3A] hover:text-red-800 transition-colors text-sm font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400">All-in-One Gold Platform &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

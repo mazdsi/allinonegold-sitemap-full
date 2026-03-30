@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module A: POS ระบบหน้าร้าน — All-in-One Gold Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: { accent: '#C41E3A' },
+                        gray: { 50:'#fafafa', 100:'#f5f5f5', 150:'#eeeeee', 200:'#e5e5e5', 300:'#d4d4d4', 400:'#a3a3a3', 500:'#737373', 600:'#525252', 700:'#404040', 800:'#262626', 900:'#171717' }
+                    },
+                    fontFamily: { thai: ['Noto Sans Thai', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Noto Sans Thai', sans-serif; }
+        .page-card { transition: all 0.3s ease; border: 1px solid #e5e5e5; }
+        .page-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(196, 30, 58, 0.08); border-color: #C41E3A40; }
+        .section-dot { width: 7px; height: 7px; border-radius: 50%; background: #C41E3A; display: inline-block; margin-right: 8px; flex-shrink: 0; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .red-line { width: 48px; height: 3px; background: #C41E3A; border-radius: 4px; }
+        .quick-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 16px; border-radius: 8px; font-size: 0.8rem; font-weight: 500; background: #C41E3A; color: #fff; transition: background 0.2s; }
+        .quick-btn:hover { background: #a01830; }
+        .zone-box { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; }
+        .zone-title { color: #C41E3A; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px; }
+        .item-line { display: flex; align-items: flex-start; gap: 8px; font-size: 0.85rem; color: #404040; line-height: 1.6; }
+        .item-line .section-dot { margin-top: 7px; }
+        .tag { display: inline-block; background: #f5f5f5; border: 1px solid #e5e5e5; border-radius: 6px; padding: 1px 8px; font-size: 0.75rem; color: #525252; margin: 1px 2px; }
+        .status-tag-gray { background: #e5e5e5; color: #525252; }
+        .status-tag-blue { background: #dbeafe; color: #1d4ed8; }
+        .status-tag-green { background: #dcfce7; color: #15803d; }
+        .status-tag-orange { background: #ffedd5; color: #c2410c; }
+    </style>
+</head>
+<body class="bg-white text-gray-800 min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-5">
+            <!-- Top row: back + branding -->
+            <div class="flex items-center justify-between mb-4">
+                <a href="index.html" class="inline-flex items-center gap-2 text-gray-400 hover:text-[#C41E3A] transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400 tracking-wide font-medium">All-in-One Gold / POS</span>
+            </div>
+
+            <!-- Title -->
+            <div class="flex items-center gap-4 mb-3">
+                <div class="w-12 h-12 bg-[#C41E3A] rounded-xl flex items-center justify-center text-white text-xl font-bold shadow">A</div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-[#C41E3A]">POS Site Map</h1>
+                    <p class="text-gray-500 text-xs mt-0.5">Module A: ระบบหน้าร้าน</p>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-gray-600 text-sm leading-relaxed max-w-3xl mb-4">
+                ระบบขาย รับซื้อทอง สั่งทำ ซ่อม แก้ไซส์ ครบจบที่เคาน์เตอร์ รองรับชำระเงินทุกช่องทาง ออกใบเสร็จ/ใบกำกับภาษี
+            </p>
+
+            <!-- Meta bar -->
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Platform:</span>
+                    <span class="text-gray-700 font-medium ml-1">Web (Tablet / PC)</span>
+                </div>
+                <div class="bg-gray-100 rounded-lg px-4 py-2 text-sm">
+                    <span class="text-gray-400">Users:</span>
+                    <span class="text-[#C41E3A] font-medium ml-1">แคชเชียร์</span>
+                    <span class="text-gray-300 mx-1">|</span>
+                    <span class="text-[#C41E3A] font-medium">ผู้จัดการ</span>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2">
+                <span class="text-gray-400 text-xs self-center mr-1">Quick Actions:</span>
+                <button class="quick-btn">ขายทอง</button>
+                <button class="quick-btn">รับซื้อทอง</button>
+                <button class="quick-btn">เปิดงานซ่อม</button>
+                <button class="quick-btn">ค้นหาบิล</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Cards -->
+    <main class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+
+        <!-- ===== A-1: POS ขายทอง ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">A-1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">POS ขายทอง</h2>
+                    <p class="text-gray-400 text-xs">Web — Tablet / PC</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- Left panel: ค้นหาสินค้า -->
+                <div class="zone-box">
+                    <div class="zone-title">ส่วนซ้าย — ค้นหาสินค้า</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span><strong>ค้นหา:</strong> รหัส / สแกนบาร์โค้ด / ประเภท / ลาย / น้ำหนัก</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span><strong>กรอง:</strong>
+                                <span class="tag">แท่ง</span><span class="tag">สร้อย</span><span class="tag">แหวน</span><span class="tag">กำไล</span><span class="tag">จี้</span>
+                                / สถานะ / ช่วงราคา
+                            </span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span><strong>Grid View:</strong> รูป / รหัส / ประเภท / น้ำหนัก / ราคา / สถานะ → กดเลือกเข้าตะกร้า</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right panel: ตะกร้าขาย -->
+                <div class="zone-box">
+                    <div class="zone-title">ส่วนขวา — ตะกร้าขาย</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span><strong>รายการสินค้า</strong> (แก้ไข/ลบ): ชื่อ / รหัส / น้ำหนัก / ราคาทอง / กำเหน็จ / ราคารวม</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span><strong>ยอดรวม</strong> → ส่วนลด (คูปอง/แต้ม) → <strong>ยอดสุทธิ</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+                <!-- Top section: ข้อมูลสำคัญ -->
+                <div class="zone-box">
+                    <div class="zone-title">ส่วนบน — ข้อมูลสำคัญ</div>
+                    <div class="space-y-3">
+                        <!-- ราคาทอง - expandable -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                                <span class="flex items-center gap-2">
+                                    <span class="section-dot flex-shrink-0"></span>
+                                    <span>ราคาทองรอบปัจจุบัน + เวลาเปลี่ยนรอบ / ล็อคราคา</span>
+                                </span>
+                                <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                                <p>แถบด้านบนของหน้าจอ POS แสดงราคาทองล่าสุดตลอดเวลา:</p>
+                                <div class="bg-gray-50 rounded p-2 font-mono text-xs">
+                                    <div>ทองแท่ง &nbsp;&nbsp; ซื้อ 42,000 &nbsp; ขาย 42,100</div>
+                                    <div>รูปพรรณ &nbsp; ซื้อ 41,500 &nbsp; ขาย 42,600</div>
+                                    <div class="text-orange-600 mt-1">รอบถัดไป: 11:30 น. (อีก 23 นาที)</div>
+                                </div>
+                                <ul class="space-y-1 ml-3">
+                                    <li>• <strong>"เวลาเปลี่ยนรอบ"</strong> = ร้านทองเปลี่ยนราคาวันละหลายรอบ พนักงานต้องรู้ว่าราคาจะเปลี่ยนเมื่อไหร่</li>
+                                    <li>• <strong>"ล็อคราคา"</strong> = เวลานับถอยหลังที่ราคาถูกล็อคไว้ไม่เปลี่ยน (เช่น เหลือ 12:35 นาที)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- ปุ่มล็อคราคา - expandable -->
+                        <div class="border border-purple-200 rounded-lg overflow-hidden">
+                            <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-purple-50 hover:bg-purple-100 transition cursor-pointer text-left text-sm">
+                                <span class="flex items-center gap-2">
+                                    <span class="section-dot flex-shrink-0"></span>
+                                    <span>ปุ่มล็อคราคา <span class="badge bg-purple-100 text-purple-700">ผู้จัดการ</span></span>
+                                </span>
+                                <svg class="arrow w-4 h-4 text-purple-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <div class="hidden px-4 py-3 bg-white border-t border-purple-100 text-xs text-gray-600 space-y-2">
+                                <p><strong>ทำไมต้องล็อค?</strong> สมมติลูกค้ากำลังเลือกทอง 3 ชิ้น ใช้เวลา 10 นาที ถ้าราคาเปลี่ยนระหว่างเลือก → ราคาในบิลไม่ตรง</p>
+                                <p>ผู้จัดการจึงกด <strong>"ล็อคราคา"</strong> → ราคาไม่เปลี่ยน 15 นาที จนกว่าจะชำระเสร็จหรือหมดเวลา</p>
+                                <p class="text-purple-600"><strong>[ผู้จัดการ]</strong> = เฉพาะผู้จัดการกดได้ แคชเชียร์กดล็อคเองไม่ได้ (ป้องกันการใช้ในทางที่ผิด)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom section: ลูกค้า -->
+                <div class="zone-box">
+                    <div class="zone-title">ส่วนล่าง — ลูกค้า</div>
+                    <div class="space-y-3">
+                        <!-- ผูกสมาชิก - expandable -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                                <span class="flex items-center gap-2">
+                                    <span class="section-dot flex-shrink-0"></span>
+                                    <span><strong>ผูกสมาชิก:</strong> สแกน QR / เบอร์โทร / ค้นชื่อ → แสดงชื่อ / แต้ม / คูปอง</span>
+                                </span>
+                                <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                                <p>ก่อนชำระเงิน พนักงานผูกบิลกับสมาชิก เพื่อให้ลูกค้าได้แต้มสะสม + ใช้คูปองลดราคา</p>
+                                <p class="font-bold">วิธีผูก (เลือกอย่างใดอย่างหนึ่ง):</p>
+                                <ul class="space-y-1 ml-3">
+                                    <li>• <strong>สแกน QR</strong> = ลูกค้าเปิด QR ในแอป ให้พนักงานสแกน</li>
+                                    <li>• <strong>เบอร์โทร</strong> = พนักงานพิมพ์เบอร์โทรลูกค้า</li>
+                                    <li>• <strong>ค้นชื่อ</strong> = พนักงานพิมพ์ชื่อลูกค้าค้นหา</li>
+                                </ul>
+                                <div class="bg-green-50 rounded p-2 mt-1">
+                                    <p class="text-green-700">เมื่อผูกแล้ว หน้าจอแสดง: <strong>"คุณสมศรี | แต้ม 8,500 | คูปองลด ฿100 (1 ใบ)"</strong></p>
+                                    <p class="text-green-600">→ พนักงานถามลูกค้า "ใช้คูปองไหมคะ?"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- ปุ่มสมัครสมาชิกใหม่ - expandable -->
+                        <div class="border border-gray-200 rounded-lg overflow-hidden">
+                            <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                                <span class="flex items-center gap-2">
+                                    <span class="section-dot flex-shrink-0"></span>
+                                    <span>ปุ่มสมัครสมาชิกใหม่</span>
+                                </span>
+                                <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-2">
+                                <p>ถ้าลูกค้ายังไม่เป็นสมาชิก พนักงานกดปุ่มนี้ → สมัครให้ทันที → ผูกกับบิลเลย</p>
+                                <p class="text-green-600">ลูกค้าเริ่มสะสมแต้มจากบิลนี้ได้เลย</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action buttons - expandable -->
+            <div class="space-y-3 mt-4">
+                <div class="flex flex-wrap gap-3">
+                    <span class="text-xs text-gray-400 self-center mr-1">Actions:</span>
+                    <!-- ชำระเงิน -->
+                    <div class="relative group">
+                        <span class="px-4 py-2 rounded-lg bg-[#C41E3A] text-white text-sm font-medium shadow-sm cursor-pointer">ชำระเงิน</span>
+                        <div class="hidden group-hover:block absolute bottom-full left-0 mb-2 w-64 bg-white border border-gray-200 rounded-lg shadow-lg p-3 text-xs text-gray-600 z-10">
+                            <p class="font-bold text-[#C41E3A] mb-1">ชำระเงิน</p>
+                            <p>เลือกสินค้าครบแล้ว ผูกสมาชิกแล้ว → กดไปหน้าชำระเงิน จ่ายเงินสด / QR PromptPay → ออกใบเสร็จ</p>
+                            <div class="absolute bottom-0 left-6 transform translate-y-1/2 rotate-45 w-2 h-2 bg-white border-r border-b border-gray-200"></div>
+                        </div>
+                    </div>
+                    <!-- พักบิล -->
+                    <div class="relative group">
+                        <span class="px-4 py-2 rounded-lg bg-amber-500 text-white text-sm font-medium shadow-sm cursor-pointer">พักบิล</span>
+                        <div class="hidden group-hover:block absolute bottom-full left-0 mb-2 w-72 bg-white border border-gray-200 rounded-lg shadow-lg p-3 text-xs text-gray-600 z-10">
+                            <p class="font-bold text-amber-600 mb-1">พักบิล</p>
+                            <p>ลูกค้ายังไม่พร้อมจ่ายตอนนี้ → บันทึกบิลไว้ก่อน แล้วเปิดบิลใหม่ให้ลูกค้าคนอื่นได้</p>
+                            <p class="mt-1 text-gray-500"><strong>ตัวอย่าง:</strong> ลูกค้า A เลือกสร้อย 2 เส้น แต่ขอไปกด ATM → พนักงานกด "พักบิล" → สินค้าถูกล็อคไว้ → ขายลูกค้า B ได้ → ลูกค้า A กลับมา → เรียกบิลที่พัก → ชำระเงิน</p>
+                            <div class="absolute bottom-0 left-6 transform translate-y-1/2 rotate-45 w-2 h-2 bg-white border-r border-b border-gray-200"></div>
+                        </div>
+                    </div>
+                    <!-- ยกเลิก -->
+                    <div class="relative group">
+                        <span class="px-4 py-2 rounded-lg bg-gray-400 text-white text-sm font-medium shadow-sm cursor-pointer">ยกเลิก</span>
+                        <div class="hidden group-hover:block absolute bottom-full left-0 mb-2 w-64 bg-white border border-gray-200 rounded-lg shadow-lg p-3 text-xs text-gray-600 z-10">
+                            <p class="font-bold text-gray-600 mb-1">ยกเลิก</p>
+                            <p>ลูกค้าเปลี่ยนใจไม่ซื้อ → ล้างตะกร้าทั้งหมด สินค้าที่เลือกไว้กลับเป็น "พร้อมขาย" ในสต๊อก</p>
+                            <div class="absolute bottom-0 left-6 transform translate-y-1/2 rotate-45 w-2 h-2 bg-white border-r border-b border-gray-200"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== A-2: ชำระเงิน ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">A-2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ชำระเงิน</h2>
+                    <p class="text-gray-400 text-xs">Web</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <!-- Summary -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">สรุปรายการ</div>
+                <div class="item-line">
+                    <span class="section-dot"></span>
+                    <span>สรุปรายการสินค้า + ยอดสุทธิ + ข้อมูลสมาชิก</span>
+                </div>
+            </div>
+
+            <!-- Payment channels -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">ช่องทางชำระ (Tab)</div>
+                <div class="space-y-3">
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span><span class="tag">เงินสด</span> กรอกรับ → เงินทอน</span>
+                    </div>
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span><span class="tag">QR PromptPay</span> Dynamic QR → Countdown → Webhook ยืนยันอัตโนมัติ</span>
+                    </div>
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span><span class="tag">ผสม</span> แบ่งยอด เงินสด + QR ในบิลเดียว</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slip check - expandable -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">ตรวจสลิป</div>
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2.5 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-sm">
+                        <span class="flex items-center gap-2 flex-wrap">
+                            <span class="section-dot flex-shrink-0"></span>
+                            <span>อัปโหลด → EasySlip ตรวจ:</span>
+                            <span class="badge bg-green-100 text-green-700">จริง</span>
+                            <span class="badge bg-red-100 text-red-700">ปลอม</span>
+                            <span class="badge bg-amber-100 text-amber-700">ซ้ำ</span>
+                            <span>→ ยอดตรง?</span>
+                        </span>
+                        <svg class="arrow w-4 h-4 text-gray-400 transition-transform flex-shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="hidden px-4 py-3 bg-white border-t border-gray-100 text-xs text-gray-600 space-y-3">
+                        <div class="bg-orange-50 border border-orange-200 rounded-lg p-3">
+                            <p class="font-bold text-orange-700 mb-1">ใช้ตอนไหน?</p>
+                            <p>เฉพาะกรณีลูกค้า <strong>"โอนเงินเอง"</strong> ผ่านแอปธนาคาร แล้วส่งรูปสลิปมาให้พนักงาน (ส่งทาง LINE / แสดงหน้าจอให้ดู)</p>
+                            <p class="mt-1 text-orange-600">💡 ถ้าลูกค้าสแกน QR PromptPay ที่ระบบสร้างให้ → <strong>ไม่ต้องตรวจสลิป</strong> เพราะ Webhook ยืนยันอัตโนมัติอยู่แล้ว</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-700 mb-1">ทำไมต้องมี?</p>
+                            <p>ป้องกัน <strong>สลิปปลอม</strong> (แก้ไขด้วย Photoshop/แอปแต่งรูป) และ <strong>สลิปซ้ำ</strong> (เอาสลิปเก่ามาใช้ซ้ำ) ที่พนักงานตรวจด้วยตาเปล่าไม่ได้</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-700 mb-1">พนักงานใช้งานยังไง?</p>
+                            <p>ถ่ายรูปสลิป / อัปโหลดรูป → กดปุ่ม "ตรวจสลิป" → รอ <strong>1 วินาที</strong> → เห็นผลทันที</p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="bg-green-50 rounded p-2 text-center">
+                                <span class="badge bg-green-100 text-green-700">จริง ✅</span>
+                                <p class="mt-1">สลิปถูกต้อง ยืนยันได้</p>
+                            </div>
+                            <div class="bg-red-50 rounded p-2 text-center">
+                                <span class="badge bg-red-100 text-red-700">ปลอม ❌</span>
+                                <p class="mt-1">สลิปถูกแก้ไข/ปลอม</p>
+                            </div>
+                            <div class="bg-amber-50 rounded p-2 text-center">
+                                <span class="badge bg-amber-100 text-amber-700">ซ้ำ ⚠️</span>
+                                <p class="mt-1">สลิปนี้เคยใช้แล้ว</p>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+                            <p class="font-bold text-blue-700 mb-1">ค่าใช้จ่าย (EasySlip API)</p>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-2">
+                                <div class="text-center"><p class="font-bold">Start</p><p>฿99/เดือน</p><p class="text-blue-600">250 ครั้ง</p></div>
+                                <div class="text-center"><p class="font-bold">Beginner</p><p>฿1,200/เดือน</p><p class="text-blue-600">4,500 ครั้ง</p></div>
+                                <div class="text-center"><p class="font-bold">Silver</p><p>฿1,500/เดือน</p><p class="text-blue-600">6,000 ครั้ง</p></div>
+                                <div class="text-center"><p class="font-bold">Gold</p><p>฿3,500/เดือน</p><p class="text-blue-600">17,500 ครั้ง</p></div>
+                            </div>
+                            <p class="mt-2 text-blue-600">ร้านทองทั่วไป: แพ็คเกจ Start ฿99/เดือน น่าจะเพียงพอ (250 ครั้ง = วันละ ~8 ครั้ง)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Success flow -->
+            <div class="zone-box">
+                <div class="zone-title">เมื่อสำเร็จ</div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+                    <span class="tag">ตัดสต๊อก</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">คำนวณแต้ม</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">บันทึก VAT</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">ใบเสร็จ (พิมพ์ / LINE / Email / PDF)</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">Audit Log</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== A-3: รับซื้อทอง ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">A-3</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">รับซื้อทอง</h2>
+                    <p class="text-gray-400 text-xs">Web</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- ลูกค้า -->
+                <div class="zone-box">
+                    <div class="zone-title">ลูกค้า</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ค้นหา / สร้างใหม่ + บัตรประชาชน</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- บันทึกสินค้า -->
+                <div class="zone-box">
+                    <div class="zone-title">บันทึกสินค้า (หลายชิ้น)</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ประเภท / น้ำหนักจริง (ทศนิยม 2) / % ทอง / ลาย / ตำหนิ / รูปหลายมุม</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำนวณราคา -->
+                <div class="zone-box">
+                    <div class="zone-title">คำนวณราคา</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ราคาทอง x น้ำหนัก x % อัตโนมัติ</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ผู้จัดการปรับได้ <span class="badge bg-purple-100 text-purple-700">ระบุเหตุผล + Audit</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- จ่ายเงิน -->
+                <div class="zone-box">
+                    <div class="zone-title">จ่ายเงิน</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เงินสด / โอน</span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>วงเงิน:
+                                <span class="badge bg-blue-100 text-blue-700">แคชเชียร์ ≤ 50K</span>
+                                <span class="badge bg-purple-100 text-purple-700">ผู้จัดการ ไม่จำกัด</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ยืนยัน -->
+            <div class="zone-box mt-4">
+                <div class="zone-title">ยืนยัน</div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+                    <span class="tag">ทองเข้าสต๊อก "รอตรวจ"</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">ผู้จัดการตรวจ</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">"พร้อมขาย"</span>
+                    <span class="text-gray-300">+</span>
+                    <span class="tag">ออกใบรับซื้อ</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== A-4: งานสั่งทำ/ซ่อม/แก้ไซส์ ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">A-4</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">งานสั่งทำ / ซ่อม / แก้ไซส์</h2>
+                    <p class="text-gray-400 text-xs">Web</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <!-- เปิดงานใหม่ -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">เปิดงานใหม่</div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600 mb-3">
+                    <span class="tag">เลือกประเภท (สั่งทำ / ซ่อม / แก้ไซส์)</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">ค้นหาลูกค้า</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">รายละเอียด</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">รูปก่อนทำ</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">ประเมินราคา + กำเหน็จ</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">มัดจำ % (เงินสด / QR)</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">วันนัดรับ</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">ใบรับงาน</span>
+                </div>
+            </div>
+
+            <!-- ติดตามงาน -->
+            <div class="zone-box mb-4">
+                <div class="zone-title">ติดตามงาน</div>
+                <div class="space-y-3">
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span>กรองสถานะ:
+                            <span class="badge status-tag-gray">รอทำ</span>
+                            <span class="badge status-tag-blue">กำลังทำ</span>
+                            <span class="badge status-tag-green">เสร็จ</span>
+                            <span class="badge status-tag-orange">เกินกำหนด</span>
+                        </span>
+                    </div>
+                    <div class="item-line">
+                        <span class="section-dot"></span>
+                        <span>อัปเดตสถานะ → แจ้ง LINE / SMS</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ส่งมอบ -->
+            <div class="zone-box">
+                <div class="zone-title">ส่งมอบ</div>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+                    <span class="tag">รูปหลังทำ</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">ราคารวม - มัดจำ = จ่ายเพิ่ม</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">เก็บเงิน</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">ใบเสร็จ</span>
+                    <span class="text-gray-300">→</span>
+                    <span class="tag">ปิดงาน</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== A-5: ค้นหาบิล ===== -->
+        <section class="page-card rounded-2xl p-6 md:p-8 bg-white">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 bg-[#C41E3A] rounded-lg flex items-center justify-center text-white font-bold text-sm shadow">A-5</div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">ค้นหาบิล</h2>
+                    <p class="text-gray-400 text-xs">Web</p>
+                </div>
+            </div>
+            <div class="red-line mb-6"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="zone-box">
+                    <div class="zone-title">ค้นหา</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เลขบิล / วันที่ / ชื่อลูกค้า / เบอร์โทร / ประเภท</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-box">
+                    <div class="zone-title">ตาราง</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>เลขบิล / วันที่ / ลูกค้า / ยอด / ช่องทางชำระ / ประเภท / สถานะ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-box">
+                    <div class="zone-title">ดูรายละเอียด</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>กดดูรายละเอียด → พิมพ์ซ้ำ / ส่ง LINE / PDF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-box">
+                    <div class="zone-title">จัดการบิล</div>
+                    <div class="space-y-3">
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>ยกเลิกบิล <span class="badge bg-purple-100 text-purple-700">ผู้จัดการ ระบุเหตุผล + Audit</span></span>
+                        </div>
+                        <div class="item-line">
+                            <span class="section-dot"></span>
+                            <span>คืนเงิน <span class="badge bg-purple-100 text-purple-700">ผู้จัดการ</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6 py-8">
+            <!-- Tech Stack -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Tech Stack</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">Next.js</span>
+                    <span class="tag">NestJS</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Redis</span>
+                </div>
+            </div>
+
+            <!-- POS Function list -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">POS Function List</h3>
+                <div class="flex flex-wrap gap-2 text-xs text-gray-500">
+                    <span class="tag">ขายทอง</span>
+                    <span class="tag">ชำระเงิน</span>
+                    <span class="tag">รับซื้อทอง</span>
+                    <span class="tag">สั่งทำ/ซ่อม/แก้ไซส์</span>
+                    <span class="tag">ค้นหาบิล</span>
+                    <span class="tag">ล็อคราคาทอง</span>
+                    <span class="tag">ออกใบเสร็จ/ใบกำกับภาษี</span>
+                    <span class="tag">ตรวจสลิป</span>
+                    <span class="tag">ผูกสมาชิก</span>
+                    <span class="tag">พักบิล</span>
+                    <span class="tag">ยกเลิกบิล</span>
+                    <span class="tag">คืนเงิน</span>
+                </div>
+            </div>
+
+            <!-- Third-Party -->
+            <div class="mb-6">
+                <h3 class="text-sm font-semibold text-[#C41E3A] mb-3 uppercase tracking-wider">Third-Party Integration</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="tag">KBank QR API</span>
+                    <span class="tag">SCB QR API</span>
+                    <span class="tag">EasySlip API</span>
+                </div>
+            </div>
+
+            <!-- Back link -->
+            <div class="pt-4 border-t border-gray-200 flex items-center justify-between">
+                <a href="index.html" class="inline-flex items-center gap-2 text-[#C41E3A] hover:text-red-800 transition-colors text-sm font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    กลับหน้าหลัก Site Map
+                </a>
+                <span class="text-xs text-gray-400">All-in-One Gold Platform &copy; 2026</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
