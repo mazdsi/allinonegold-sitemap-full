@@ -191,6 +191,16 @@
                         <span class="bg-white border-2 border-red-brand text-red-brand text-sm font-semibold px-4 py-1.5 rounded-lg">ตรวจนับ</span>
                     </div>
                 </div>
+                <!-- expandable detail -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                        <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                        <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600">
+                        <div class="bg-blue-50 rounded p-2">สต๊อกทั้งหมดแยก: รูปพรรณ(รายชิ้น SKU+รูป+น้ำหนัก+%+ต้นทุน+ราคาขาย+สถานะ) / ทองแท่ง(รายจำนวน) | 7 สถานะ: พร้อมขาย/ล็อค/รอชำระ/จำนำ/ส่งซ่อม/โอนย้าย/รอตรวจ | กรอง: ประเภท/สาขา/สถานะ | Export: Excel/PDF</div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -226,6 +236,16 @@
                     <div class="bg-red-50 border border-red-200 rounded-lg px-4 py-2">
                         <p class="font-semibold text-red-brand">4. Audit Log</p>
                         <p class="text-gray-500 text-xs mt-0.5">บันทึกประวัติทุกรายการ</p>
+                    </div>
+                </div>
+                <!-- expandable detail -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                        <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                        <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600">
+                        <div class="bg-green-50 rounded p-2">Flow 4 ขั้นตอน: เลือกที่มา(โรงงาน/รับซื้อ/คืน/หลุดจำนำ) → กรอกข้อมูล(ประเภท/น้ำหนัก/%/ลาย/ตำหนิ/รูป/ต้นทุน) → สร้าง SKU อัตโนมัติ → บันทึก Audit Log ทุกรายการ</div>
                     </div>
                 </div>
             </div>
@@ -273,6 +293,16 @@
                     <div class="bg-red-50 border border-red-200 rounded-lg px-4 py-2">
                         <p class="font-semibold text-red-brand">6. Audit Log</p>
                         <p class="text-gray-500 text-xs mt-0.5">บันทึกประวัติ</p>
+                    </div>
+                </div>
+                <!-- expandable detail -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                        <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                        <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600">
+                        <div class="bg-orange-50 rounded p-2">Flow 6 ขั้นตอน: เลือกสาขาต้นทาง→ปลายทาง → เลือกสินค้าที่ต้องการโอน → สร้างใบโอน+ส่งออก → สถานะ In Transit(ขายไม่ได้ระหว่างโอน) → ปลายทางยืนยันรับเข้า → บันทึก Audit Log</div>
                     </div>
                 </div>
             </div>
@@ -324,6 +354,16 @@
                     <div class="bg-red-50 border border-red-200 rounded-lg px-4 py-2">
                         <p class="font-semibold text-red-brand">6. แจ้งผู้จัดการ</p>
                         <p class="text-gray-500 text-xs mt-0.5">Notification อัตโนมัติ</p>
+                    </div>
+                </div>
+                <!-- expandable detail -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                        <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                        <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600">
+                        <div class="bg-purple-50 rounded p-2">Flow 6 ขั้นตอน: เลือกประเภทการนับ(รายวัน/เดือน/สุ่ม) → เลือกสาขา/ตู้ → แสดงรายการที่ควรมี(ดึงจาก Stock) → กรอกจำนวนนับจริง → เทียบอัตโนมัติ(ตรง✅/เกิน⚠️/ขาด❌→รายงานสูญหาย) → แจ้งผู้จัดการอัตโนมัติ</div>
                     </div>
                 </div>
             </div>
@@ -390,6 +430,16 @@
                     <ul class="ml-6 space-y-1.5 text-gray-700 text-sm list-disc">
                         <li>ตาราง + กราฟเส้นราคา</li>
                     </ul>
+                </div>
+                <!-- expandable detail -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                        <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                        <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600">
+                        <div class="bg-amber-50 rounded p-2">ตั้งราคาเอง(Manual): ทองแท่ง+รูปพรรณ ราคาซื้อ/ขาย/กำเหน็จ | ดึง API อัตโนมัติ: MetalpriceAPI $21.99/เดือน อัปเดตทุก 60 วินาที | สูตร: ราคาสมาคม ± X บาท | ล็อคราคาในบิล: 15/30 นาที หรือกำหนดเอง | ประวัติราคาย้อนหลัง: ตาราง+กราฟเส้น</div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -739,6 +789,16 @@
                         <li>สำรองด้วยตนเอง (กดเอง)</li>
                         <li>กู้คืน / ดูประวัติสำรอง</li>
                     </ul>
+                </div>
+                <!-- expandable detail -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden mt-4">
+                    <button onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('.arrow').classList.toggle('rotate-90')" class="w-full flex items-center justify-between px-3 py-2 bg-gray-50 hover:bg-gray-100 transition cursor-pointer text-left text-xs">
+                        <span class="text-gray-500 font-medium">ดูรายละเอียดเพิ่มเติม</span>
+                        <svg class="arrow w-3.5 h-3.5 text-gray-400 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                    <div class="hidden px-3 py-3 bg-white border-t border-gray-100 text-xs text-gray-600">
+                        <div class="bg-teal-50 rounded p-2">จัดการผู้ใช้: เพิ่ม/แก้ไข/ระงับ กรองตาม Role/สาขา/สถานะ | 5 Roles: แคชเชียร์(จำกัดวงเงิน)/ผู้จัดการ(อนุมัติ)/บัญชี(รายงาน)/แอดมิน(ทุกอย่าง) ปรับสิทธิ์ย่อยได้ | Audit Log: ใคร/ทำอะไร/เมื่อไหร่/IP กรองตามผู้ใช้/ประเภท/วันที่ | สำรองข้อมูล: อัตโนมัติรายวัน + กดเอง + กู้คืน</div>
+                    </div>
                 </div>
             </div>
         </section>
